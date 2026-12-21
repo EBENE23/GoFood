@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GoFood, le goût authentique de la cuisson : spécialités camerounaises cuisinées avec passion et livrées à Yaoundé.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/gofood-logo-mark.png">
+    <title>GoFood — Le goût authentique de la cuisson</title>
+</head>
+<body class="chargement_en_cours">
+    <div class="chargeur" aria-hidden="true">
+        <img src="images/gofood-logo.png" alt="">
+        <div class="chargeur_barre"><span></span></div>
+    </div>
+    <div class="progression_defilement" aria-hidden="true"></div>
+    <header class="entete" id="haut">
+        <a class="logo" href="#accueil" aria-label="GoFood, retour à l'accueil">
+            <img src="images/gofood-logo-mark.png" alt="GoFood" width="486" height="136">
+        </a>
+
+        <button class="menu_bouton" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="onglet" id="navigation" aria-label="Navigation principale">
+            <ul class="fonctionnalites">
+                <li><a href="#accueil" class="actif">Accueil</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#a-propos">À propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="compte">
+                <a href="#" class="bouton bouton_jaune">Connexion</a>
+                <a href="#" class="bouton bouton_rouge">S'inscrire</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== ACCUEIL ===== -->
+        <section class="section_accueil" id="accueil">
+            <div class="accueil">
+                <div class="hero_contenu">
+                    <p class="surtitre entree" style="--delai: 0.1s">LA SAVEUR DU FEU</p>
+                    <h1 class="entree" style="--delai: 0.25s">Le goût authentique<br>de la <span>cuisson</span>.</h1>
+                    <p class="description entree" style="--delai: 0.4s">Des recettes généreuses, des ingrédients frais et toute la chaleur d'un repas partagé, préparés à Yaoundé et livrés chez vous.</p>
+                    <div class="hero_actions entree" style="--delai: 0.55s">
+                        <a href="#menu" class="bouton bouton_rouge bouton_grand">Découvrir notre menu <span aria-hidden="true">→</span></a>
+                        <a href="tel:+237696922124" class="bouton bouton_contour bouton_grand">Appeler pour commander</a>
+                    </div>
+                </div>
+            </div>
+            <ul class="atouts cascade">
+                <li><strong><span data-compte="100">100</span> %</strong><span>Fait maison</span></li>
+                <li><strong data-compte="6">6</strong><span>Spécialités du terroir</span></li>
+                <li><strong>Frais</strong><span>Ingrédients du marché</span></li>
+                <li><strong>Chaud</strong><span>Livré jusqu'à votre porte</span></li>
+            </ul>
+        </section>
+
+        <!-- ===== FONCTIONNALITÉS ===== -->
+        <section class="fonctionnalites_section revele" id="fonctionnalites">
+            <div class="section_entete">
+                <p class="surtitre">SIMPLE ET SAVOUREUX</p>
+                <h2>Tout le plaisir, <span>sans attendre.</span></h2>
+                <p>Les bons plats et un service pratique, du choix jusqu'à la livraison.</p>
+            </div>
+            <div class="fonctionnalites_cartes cascade">
+                <article class="fonctionnalite_carte">
+                    <span class="numero_carte">01</span>
+                    <h3>Un menu à portée de main</h3>
+                    <p>Parcourez nos spécialités, découvrez les ingrédients et choisissez votre plat préféré.</p>
+                </article>
+                <article class="fonctionnalite_carte">
+                    <span class="numero_carte">02</span>
+                    <h3>Commande en quelques clics</h3>
+                    <p>Sélectionnez vos plats et préparez facilement votre commande, sans vous déplacer.</p>
+                </article>
+                <article class="fonctionnalite_carte">
+                    <span class="numero_carte">03</span>
+                    <h3>La chaleur jusqu'à chez vous</h3>
+                    <p>Profitez de plats cuisinés avec soin et livrés pour être dégustés bien chauds.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== MENU ===== -->
+        <section class="menu_plats revele" id="menu">
+            <div class="section_entete menu_entete">
+                <p class="surtitre">FAIT AVEC PASSION</p>
+                <h2>Nos plats <span>à savourer</span></h2>
+                <p>Des recettes généreuses, préparées avec des ingrédients frais.</p>
+                <small>Prix affichés en FCFA</small>
+            </div>
+            <div class="plats_grille cascade">
+                <article class="plat_carte">
+                    <div class="plat_image">
+                        <img src="images/eru.avif" alt="Plat traditionnel d'eru" loading="lazy">
+                        <span class="plat_badge">Le favori</span>
+                    </div>
+                    <div class="plat_details">
+                        <div class="plat_nom_prix"><h3>Eru</h3><span>4 500 FCFA</span></div>
+                        <p>Eru mijoté, water fufu et saveurs du terroir.</p>
+                        <a href="#contact" class="bouton bouton_rouge bouton_plein" data-plat="Eru">Commander</a>
+                    </div>
+                </article>
+                <article class="plat_carte">
+                    <div class="plat_image">
+                        <img src="images/ndole.webp" alt="Plat de ndolé accompagné" loading="lazy">
+                        <span class="plat_badge">Classique</span>
+                    </div>
+                    <div class="plat_details">
+                        <div class="plat_nom_prix"><h3>Ndolé</h3><span>4 000 FCFA</span></div>
+                        <p>Le classique camerounais, riche et délicatement parfumé.</p>
+                        <a href="#contact" class="bouton bouton_rouge bouton_plein" data-plat="Ndolé">Commander</a>
+                    </div>
+                </article>
+                <article class="plat_carte">
+                    <div class="plat_image">
+                        <img src="images/pouletdG.jpg" alt="Assiette de poulet DG" loading="lazy">
+                    </div>
+                    <div class="plat_details">
+                        <div class="plat_nom_prix"><h3>Poulet DG</h3><span>5 000 FCFA</span></div>
+                        <p>Poulet tendre, plantain mûr et légumes sautés.</p>
+                        <a href="#contact" class="bouton bouton_rouge bouton_plein" data-plat="Poulet DG">Commander</a>
+                    </div>
+                </article>
+                <article class="plat_carte">
+                    <div class="plat_image">
+                        <img src="images/poisson braisé.jpg" alt="Poisson braisé accompagné" loading="lazy">
+                        <span class="plat_badge">Au feu de bois</span>
+                    </div>
+                    <div class="plat_details">
+                        <div class="plat_nom_prix"><h3>Poisson braisé</h3><span>4 500 FCFA</span></div>
+                        <p>Poisson grillé au feu, relevé de sa marinade maison.</p>
+                        <a href="#contact" class="bouton bouton_rouge bouton_plein" data-plat="Poisson braisé">Commander</a>
+                    </div>
+                </article>
+                <article class="plat_carte">
+                    <div class="plat_image">
+                        <img src="images/koki.jpg" alt="Koki traditionnel" loading="lazy">
+                    </div>
+                    <div class="plat_details">
+                        <div class="plat_nom_prix"><h3>Koki</h3><span>2 000 FCFA</span></div>
+                        <p>Un gâteau de haricots fondant, cuit à la vapeur.</p>
+                        <a href="#contact" class="bouton bouton_rouge bouton_plein" data-plat="Koki">Commander</a>
+                    </div>
+                </article>
+                <article class="plat_carte">
+                    <div class="plat_image">
+                        <img src="images/okok.jpg" alt="Plat d'okok" loading="lazy">
+                    </div>
+                    <div class="plat_details">
+                        <div class="plat_nom_prix"><h3>Okok</h3><span>2 500 FCFA</span></div>
+                        <p>Feuilles d'okok cuisinées dans une sauce onctueuse.</p>
+                        <a href="#contact" class="bouton bouton_rouge bouton_plein" data-plat="Okok">Commander</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== À PROPOS ===== -->
+        <section class="apropos_section revele" id="a-propos">
+            <div class="apropos_images parallaxe" data-vitesse="0.06">
+                <img class="apropos_principale" src="images/chef de cuisine.png" alt="Notre cheffe préparant des plantains" loading="lazy">
+                <img class="apropos_secondaire" src="images/serveur de restaurant.jpg" alt="Un serveur GoFood apportant un plat" loading="lazy">
+            </div>
+            <div class="apropos_texte">
+                <p class="surtitre">NOTRE HISTOIRE</p>
+                <h2>Une cuisine <span>du cœur</span>, servie avec le sourire.</h2>
+                <p>Chez GoFood, chaque plat raconte le Cameroun. Nos cuisiniers travaillent les produits frais du marché d'Odza pour retrouver le goût des recettes de famille : le ndolé du dimanche, le poisson braisé du soir, le koki partagé entre amis.</p>
+                <p>En salle comme à la livraison, notre équipe veille à ce que votre repas arrive comme il est sorti de la cuisine : chaud, généreux et préparé avec soin.</p>
+                <ul class="apropos_points cascade">
+                    <li>Recettes traditionnelles revisitées</li>
+                    <li>Produits frais sélectionnés chaque jour</li>
+                    <li>Une équipe accueillante et attentionnée</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== LIVRAISON ===== -->
+        <section class="livraison_section revele">
+            <div class="livraison_texte">
+                <p class="surtitre">LIVRAISON</p>
+                <h2>Votre plat préféré, <span>livré chez vous.</span></h2>
+                <p>Passez commande par téléphone ou via le formulaire : nous préparons votre plat à la minute et nous vous le livrons partout à Yaoundé.</p>
+                <a href="tel:+237696922124" class="bouton bouton_jaune bouton_grand">+237 696 922 124</a>
+            </div>
+            <div class="livraison_image flottant">
+                <img src="images/livraison.jpg" alt="Illustration d'un livreur à scooter" loading="lazy">
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section class="contact_section revele" id="contact">
+            <div class="contact_grille">
+                <div>
+                    <div class="section_entete">
+                        <p class="surtitre">ON VOUS ÉCOUTE</p>
+                        <h2>Écrivez-<span>nous</span></h2>
+                        <p>Une question, une commande ou une demande particulière ? Envoyez-nous un message.</p>
+                    </div>
+                    <ul class="contact_infos cascade">
+                        <li>
+                            <span class="contact_icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                            </span>
+                            <div><span>Adresse</span><p>Yaoundé, Petit marché d'Odza</p></div>
+                        </li>
+                        <li>
+                            <span class="contact_icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+                            </span>
+                            <div><span>Téléphone</span><a href="tel:+237696922124">+237 696 922 124</a></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <form class="contact_formulaire" id="formulaire">
+                    <div class="champs_ligne">
+                        <label>
+                            Votre nom
+                            <input type="text" name="nom" placeholder="Ex. Amélie" autocomplete="name" required>
+                        </label>
+                        <label>
+                            Votre e-mail
+                            <input type="email" name="email" placeholder="vous@exemple.com" autocomplete="email" required>
+                        </label>
+                    </div>
+                    <label>
+                        Votre message
+                        <textarea name="message" id="message" rows="5" placeholder="Écrivez votre message ici..." required></textarea>
+                    </label>
+                    <button type="submit" class="bouton bouton_rouge bouton_grand">Envoyer le message <span aria-hidden="true">→</span></button>
+                    <p class="formulaire_retour" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="localisation" id="localisation">
+                <div class="localisation_texte">
+                    <p class="surtitre">NOUS TROUVER</p>
+                    <h3>La boutique, <span>au Petit marché d'Odza</span></h3>
+                    <p>Venez récupérer votre commande sur place ou laissez-vous guider jusqu'à nous depuis votre position actuelle.</p>
+                    <div class="localisation_actions">
+                        <button type="button" class="bouton bouton_jaune bouton_grand" id="itineraire">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg>
+                            Itinéraire depuis ma position
+                        </button>
+                        <a class="bouton bouton_contour bouton_grand" id="ouvrir_carte" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Petit+march%C3%A9+d%27Odza%2C+Yaound%C3%A9">Ouvrir dans Google Maps</a>
+                    </div>
+                    <p class="localisation_statut" id="statut_position" role="status" aria-live="polite"></p>
+                </div>
+                <div class="localisation_carte">
+                    <iframe id="carte" title="Carte : GoFood, Petit marché d'Odza, Yaoundé" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.google.com/maps?q=Petit+march%C3%A9+d%27Odza%2C+Yaound%C3%A9&amp;z=16&amp;output=embed"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer_principal">
+            <div class="footer_marque">
+                <img src="images/gofood-logo.png" alt="GoFood — Le goût authentique de la cuisson" width="508" height="186" loading="lazy">
+            </div>
+            <nav class="footer_liens" aria-label="Liens du pied de page">
+                <a href="#accueil">Accueil</a>
+                <a href="#menu">Menu</a>
+                <a href="#a-propos">À propos</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="footer_coordonnees">
+                <div>
+                    <span>Adresse</span>
+                    <p>Yaoundé, Petit marché d'Odza</p>
+                </div>
+                <div>
+                    <span>Téléphone</span>
+                    <a href="tel:+237696922124">+237 696 922 124</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer_bas">
+            <p class="footer_droits">© <span id="annee">2026</span> GoFood. Tous droits réservés.</p>
+            <a href="#haut" class="retour_haut">Retour en haut ↑</a>
+        </div>
+    </footer>
+
+    <script>
+        const animationsReduites = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ===== Écran de chargement =====
+        window.addEventListener('load', () => {
+            setTimeout(() => document.body.classList.remove('chargement_en_cours'), animationsReduites ? 0 : 900);
+        });
+
+        // ===== Menu mobile =====
+        const boutonMenu = document.querySelector('.menu_bouton');
+        const navigation = document.getElementById('navigation');
+        boutonMenu.addEventListener('click', () => {
+            const ouvert = navigation.classList.toggle('ouvert');
+            boutonMenu.setAttribute('aria-expanded', ouvert);
+            boutonMenu.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+        });
+        navigation.querySelectorAll('a').forEach(lien => lien.addEventListener('click', () => {
+            navigation.classList.remove('ouvert');
+            boutonMenu.setAttribute('aria-expanded', 'false');
+        }));
+
+        // ===== Lien actif selon la section visible =====
+        const liens = document.querySelectorAll('.fonctionnalites a');
+        const sections = [...liens].map(l => document.querySelector(l.getAttribute('href')));
+        const suivi = new IntersectionObserver(entrees => {
+            entrees.forEach(e => {
+                if (e.isIntersecting) {
+                    liens.forEach(l => l.classList.toggle('actif', l.getAttribute('href') === '#' + e.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach(s => s && suivi.observe(s));
+
+        // ===== Apparition au défilement (sections + éléments en cascade) =====
+        document.querySelectorAll('.cascade').forEach(groupe => {
+            [...groupe.children].forEach((enfant, i) => enfant.style.setProperty('--ordre', i));
+        });
+        const revele = new IntersectionObserver(entrees => {
+            entrees.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    e.target.querySelectorAll('[data-compte]').forEach(compter);
+                    revele.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.revele, .cascade').forEach(el => revele.observe(el));
+
+        // ===== Compteurs animés =====
+        function compter(el) {
+            const cible = Number(el.dataset.compte);
+            if (animationsReduites) { el.textContent = cible; return; }
+            const debut = performance.now(), duree = 1400;
+            const etape = maintenant => {
+                const t = Math.min((maintenant - debut) / duree, 1);
+                el.textContent = Math.round(cible * (1 - Math.pow(1 - t, 3)));
+                if (t < 1) requestAnimationFrame(etape);
+            };
+            requestAnimationFrame(etape);
+        }
+
+        // ===== Effets liés au défilement : barre de progression, en-tête, parallaxe =====
+        const barre = document.querySelector('.progression_defilement');
+        const entete = document.querySelector('.entete');
+        const accueil = document.querySelector('.accueil');
+        const parallaxes = document.querySelectorAll('.parallaxe');
+        let enAttente = false;
+        function surDefilement() {
+            const y = window.scrollY;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            barre.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+            entete.classList.toggle('compact', y > 40);
+            if (!animationsReduites) {
+                accueil.style.setProperty('--decalage', `${Math.min(y, 900) * 0.22}px`);
+                parallaxes.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const decalage = (rect.top + rect.height / 2 - window.innerHeight / 2) * Number(el.dataset.vitesse);
+                    el.style.transform = `translateY(${decalage}px)`;
+                });
+            }
+            enAttente = false;
+        }
+        window.addEventListener('scroll', () => {
+            if (!enAttente) { enAttente = true; requestAnimationFrame(surDefilement); }
+        }, { passive: true });
+        surDefilement();
+
+        // ===== Effet d'onde sur les boutons =====
+        document.querySelectorAll('.bouton').forEach(bouton => bouton.addEventListener('click', e => {
+            if (animationsReduites) return;
+            const rect = bouton.getBoundingClientRect();
+            const onde = document.createElement('span');
+            onde.className = 'onde';
+            onde.style.left = `${e.clientX - rect.left}px`;
+            onde.style.top = `${e.clientY - rect.top}px`;
+            bouton.appendChild(onde);
+            onde.addEventListener('animationend', () => onde.remove());
+        }));
+
+        // ===== Bouton « Commander » : pré-remplit le message =====
+        const message = document.getElementById('message');
+        document.querySelectorAll('[data-plat]').forEach(bouton => bouton.addEventListener('click', () => {
+            message.value = `Bonjour, je souhaite commander : ${bouton.dataset.plat}.`;
+            setTimeout(() => message.focus({ preventScroll: true }), 600);
+        }));
+
+        // ===== Formulaire de contact (démonstration, sans serveur) =====
+        const formulaire = document.getElementById('formulaire');
+        formulaire.addEventListener('submit', evenement => {
+            evenement.preventDefault();
+            formulaire.querySelector('.formulaire_retour').textContent = 'Merci ! Votre message a bien été pris en compte, nous vous répondrons rapidement.';
+            formulaire.reset();
+        });
+
+        // ===== Localisation : itinéraire depuis la position actuelle =====
+        const BOUTIQUE = "Petit marché d'Odza, Yaoundé";
+        const boutonItineraire = document.getElementById('itineraire');
+        const statut = document.getElementById('statut_position');
+        const carte = document.getElementById('carte');
+        boutonItineraire.addEventListener('click', () => {
+            if (!('geolocation' in navigator)) {
+                statut.textContent = "Votre navigateur ne permet pas la géolocalisation.";
+                return;
+            }
+            statut.textContent = 'Recherche de votre position…';
+            boutonItineraire.disabled = true;
+            navigator.geolocation.getCurrentPosition(position => {
+                const { latitude, longitude } = position.coords;
+                const depart = `${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+                const destination = encodeURIComponent(BOUTIQUE);
+                // Affiche le trajet dans la carte intégrée
+                carte.src = `https://maps.google.com/maps?saddr=${depart}&daddr=${destination}&output=embed`;
+                statut.innerHTML = `Position trouvée. <a href="https://www.google.com/maps/dir/?api=1&origin=${depart}&destination=${destination}&travelmode=driving" target="_blank" rel="noopener">Ouvrir l'itinéraire complet →</a>`;
+                boutonItineraire.disabled = false;
+            }, erreur => {
+                statut.textContent = erreur.code === erreur.PERMISSION_DENIED
+                    ? "Accès à la position refusé. Autorisez la localisation dans votre navigateur pour voir l'itinéraire."
+                    : "Impossible de déterminer votre position pour le moment.";
+                boutonItineraire.disabled = false;
+            }, { enableHighAccuracy: true, timeout: 10000 });
+        });
+
+        document.getElementById('annee').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
