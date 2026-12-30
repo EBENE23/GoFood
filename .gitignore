@@ -3,3 +3,6 @@ dist/
 .env
 # Base de données et clé secrète : jamais sur GitHub
 backend/data/
+
+.vercel
+.env*
