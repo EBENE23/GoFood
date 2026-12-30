@@ -4,7 +4,6 @@ Site du restaurant GoFood (Yaoundé), à visiter comme un vrai restaurant.
 
 - `frontend/` : le site, en React (Vite)
 - `backend/` : l'API, en Express, avec une base SQLite
-- `ancien-site/` : la version HTML/CSS d'avant React, gardée pour mémoire
 
 Il faut Node.js 22.13 ou plus récent.
 
