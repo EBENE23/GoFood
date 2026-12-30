@@ -1,0 +1,103 @@
+/* ===== Animations =====
+   Une seule courbe et des déplacements courts. Tout se joue une fois, sauf la vitrine
+   des plats, qui a son bouton pause.
+   Seuls translate, scale, opacity et clip-path bougent, pour rester fluide sur téléphone. */
+:root { --courbe: cubic-bezier(.2, .7, .2, 1); }
+
+/* 1. Ouverture : la photo se pose, le titre monte ligne par ligne, puis le reste suit */
+.accueil_photo { animation: fondu 1s both; }
+.accueil_photo img { animation: pose 2.4s var(--courbe) both; }
+.ligne { display: block; overflow: hidden; margin-block: -.12em; padding-block: .12em .2em; }
+.ligne + .ligne { margin-top: -.32em; }
+.ligne > span { display: block; animation: ligne .9s .15s var(--courbe) both; }
+.ligne + .ligne > span { animation-delay: .27s; }
+.hero_contenu > .surtitre, .description, .hero_contenu .hero_actions { animation: monte .8s var(--courbe) both; }
+.hero_contenu > .description { animation-delay: .45s; }
+.hero_contenu > .hero_actions { animation-delay: .57s; }
+@keyframes fondu { from { opacity: 0; } }
+@keyframes pose { from { scale: 1.1; } }
+@keyframes ligne { from { translate: 0 120%; } }
+@keyframes monte { from { opacity: 0; translate: 0 28px; } }
+
+/* De la vapeur s'élève du plat : quelques bouffées sur la photo d'accueil, en continu sur la vitrine */
+.vapeur i { animation: vapeur 4.5s ease-out 4; }
+.vapeur i:nth-child(2) { animation-delay: 1.3s; }
+.vapeur i:nth-child(3) { animation-delay: 2.4s; }
+.vitrine .vapeur i { animation-iteration-count: infinite; }
+.vitrine.en_pause .vapeur i { animation-play-state: paused; }
+@keyframes vapeur {
+    from { opacity: 0; translate: 0 45%; scale: .7; }
+    35% { opacity: 1; }
+    to { opacity: 0; translate: 14% -45%; scale: 1.35 1.2; }
+}
+
+/* L'assiette suivante arrive en tournant pendant que la précédente s'efface */
+.vitrine_assiette img { rotate: 70deg; scale: .75; transition: opacity .5s, rotate 0s .5s, scale 0s .5s; }
+.vitrine_assiette .actif { rotate: 0deg; scale: 1.06; transition: opacity .5s, rotate 1.1s var(--courbe), scale 1.4s var(--courbe); }
+.vitrine_infos > * { animation: monte .6s var(--courbe) both; }
+.vitrine_infos > p { animation-delay: .08s; }
+.vitrine_infos > strong { animation-delay: .16s; }
+.vitrine_choix button { transition: border-color .3s, scale .3s var(--courbe); }
+.vitrine_choix button[aria-pressed="true"] { scale: 1.12; }
+
+/* 2. Au défilement : le contenu monte en fondu, les cartes arrivent l'une après l'autre */
+.revele:not(.vu) { opacity: 0; }
+.revele.vu { animation: monte .8s calc(var(--rang, 0) * 90ms) var(--courbe) backwards; }
+/* Les photos se dévoilent de bas en haut */
+.revele.photo.vu { animation: devoile 1.1s calc(var(--rang, 0) * 90ms) var(--courbe) backwards; }
+.revele.photo.vu img { animation: pose 1.6s calc(var(--rang, 0) * 90ms) var(--courbe) backwards; }
+@keyframes devoile { from { clip-path: inset(100% 0 0 round 18px); } to { clip-path: inset(0 round 18px); } }
+
+/* L'en-tête se détache de la page dès qu'on défile */
+.entete { transition: background-color .3s, box-shadow .3s; }
+.defile .entete { background: rgba(17, 16, 14, .94); box-shadow: 0 14px 40px rgba(0, 0, 0, .45); }
+.logo img { transform-origin: left; transition: scale .3s var(--courbe); }
+.defile .logo img { scale: .88; }
+
+/* La photo d'accueil défile un peu moins vite que la page */
+@supports (animation-timeline: scroll()) {
+    .accueil_photo { animation: fondu 1s both, profondeur linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    @keyframes profondeur { to { translate: 0 14%; } }
+}
+
+/* 3. Au survol et au clic */
+.bouton { transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, translate .2s var(--courbe), scale .15s; }
+.bouton:active { scale: .97; }
+.fleche { transition: translate .25s var(--courbe); }
+.liens a, .coordonnees a { transition: color .2s, background-color .3s; }
+.rond_whatsapp, .reseaux a { transition: scale .25s var(--courbe), background-color .2s, color .2s; }
+/* Les photos du menu se posent quand leur carte arrive */
+.plat_carte.vu .plat_image img { animation: pose 1.5s calc(var(--rang, 0) * 90ms) var(--courbe) backwards; }
+.plat_carte, .fonctionnalite_carte { transition: translate .3s var(--courbe), border-color .3s, box-shadow .3s; }
+.fonctionnalite_carte::before { transition: transform .4s var(--courbe); }
+.plat_image img { transition: scale .6s var(--courbe); }
+@media (hover: hover) {
+    .bouton:not(:disabled):hover { translate: 0 -2px; }
+    .coordonnees a:hover .rond_whatsapp, .reseaux a:hover { scale: 1.12; }
+    .bouton:hover .fleche { translate: 5px 0; }
+    .plat_carte:not(.attente):hover, .fonctionnalite_carte:hover { translate: 0 -6px; border-color: rgba(255, 198, 41, .35); box-shadow: var(--ombre); }
+    .plat_carte:hover .plat_image img { scale: 1.06; }
+}
+
+/* 4. Panier, fenêtres et menu du téléphone */
+.pastille { animation: pastille .35s ease-out; }
+.panier { animation: glisse .4s var(--courbe); }
+.compte { animation: monte .35s var(--courbe); }
+.fenetre::backdrop { animation: fondu .3s; }
+@keyframes pastille { 40% { scale: 1.35; } }
+@keyframes glisse { from { translate: 100% 0; } }
+@media (max-width: 1240px) {
+    .onglet.ouvert { animation: menu .25s var(--courbe); }
+    @keyframes menu { from { opacity: 0; translate: 0 -10px; } }
+}
+
+/* 5. Cartes en attente des plats */
+.attente { animation: attente 1s ease-in-out infinite alternate; }
+@keyframes attente { from { opacity: .45; } }
+
+/* Animations réduites (réglage de l'appareil) : tout est affiché, rien ne bouge */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+    .revele:not(.vu) { opacity: 1; }
+}

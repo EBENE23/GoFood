@@ -28,4 +28,3 @@ export const api = {
 };
 
 export const enFcfa = montant => `${montant.toLocaleString('fr-FR')} FCFA`;
-export const TELEPHONE = { lien: 'tel:+237696922124', texte: '+237 696 922 124' };

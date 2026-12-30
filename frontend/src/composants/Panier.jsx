@@ -3,7 +3,7 @@ import { api, enFcfa } from '../api.js';
 import Fenetre from './Fenetre.jsx';
 import Quantite from './Quantite.jsx';
 
-export default function Addition({ lignes, changer, vider, utilisateur, fermer }) {
+export default function Panier({ lignes, changer, vider, utilisateur, fermer }) {
     const [mode, setMode] = useState('livraison');
     const [envoi, setEnvoi] = useState(false);
     const [erreur, setErreur] = useState('');
@@ -28,25 +28,25 @@ export default function Addition({ lignes, changer, vider, utilisateur, fermer }
 
     if (recu) {
         return (
-            <Fenetre titre="Commande reçue" classe="addition" fermer={fermer}>
+            <Fenetre titre="Commande reçue" classe="panier" fermer={fermer}>
                 <p role="status">Merci ! Votre commande n° <strong>{recu.numero}</strong> est arrivée en cuisine. Total : <strong>{enFcfa(recu.total)}</strong>.</p>
                 <p>{recu.mode === 'livraison' ? 'Gardez votre téléphone à portée de main pour la livraison.' : "Passez la récupérer au Petit marché d'Odza."}</p>
-                <button type="button" className="bouton bouton_rouge" onClick={fermer}>Continuer la visite</button>
+                <button type="button" className="bouton bouton_rouge" onClick={fermer}>Retour au site</button>
             </Fenetre>
         );
     }
 
     if (!lignes.length) {
         return (
-            <Fenetre titre="Votre addition" classe="addition" fermer={fermer}>
-                <p>Votre table est encore vide. Choisissez une assiette pour commencer.</p>
-                <a href="#menu" className="bouton bouton_rouge" onClick={fermer}>Voir la carte</a>
+            <Fenetre titre="Votre panier" classe="panier" fermer={fermer}>
+                <p>Votre panier est vide. Choisissez un plat pour commencer.</p>
+                <a href="#menu" className="bouton bouton_rouge" onClick={fermer}>Voir le menu</a>
             </Fenetre>
         );
     }
 
     return (
-        <Fenetre titre="Votre addition" classe="addition" fermer={fermer}>
+        <Fenetre titre="Votre panier" classe="panier" fermer={fermer}>
             <ul className="lignes">
                 {lignes.map(l => (
                     <li key={l.id}>

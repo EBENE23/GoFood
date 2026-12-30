@@ -12,7 +12,7 @@ function relire() {
 }
 
 // Le panier : { idDuPlat: quantité }, conservé dans le navigateur
-export function useAddition() {
+export function usePanier() {
     const [quantites, setQuantites] = useState(relire);
 
     useEffect(() => {

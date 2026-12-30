@@ -1,6 +1,6 @@
 # GoFood
 
-Site du restaurant GoFood (Yaoundé), à visiter comme un vrai restaurant.
+Site vitrine du restaurant GoFood (Yaoundé), avec commande en ligne.
 
 - `frontend/` : le site, en React (Vite)
 - `backend/` : l'API, en Express, avec une base SQLite
@@ -46,3 +46,7 @@ Les données sont dans `backend/data/gofood.db`. Ce dossier n'est pas envoyé su
 | POST | `/api/compte/inscription`, `/connexion`, `/deconnexion` | Gestion du compte |
 
 Tests de l'API : `npm test --prefix backend`
+
+## Modifier les coordonnées, les réseaux et les photos
+
+Tout est dans `frontend/src/infos.js` : téléphone, WhatsApp, e-mail, liens Instagram, Facebook et TikTok, et plats de l'assiette animée.
