@@ -1,0 +1,38 @@
+/* ===== Fenêtres : addition et compte ===== */
+html:has(dialog[open]) { overflow: hidden; }
+.fenetre { border: 0; padding: 0; background: var(--lin); color: var(--encre); overscroll-behavior: contain; }
+.fenetre::backdrop { background: rgba(15, 8, 4, .7); }
+.fenetre :focus-visible { outline-color: var(--rouge); }
+.fenetre_contenu { display: grid; gap: 20px; align-content: start; padding: clamp(20px, 5vw, 32px); }
+.fenetre_contenu > .bouton { justify-self: start; }
+.fenetre_tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fenetre h2 { font-size: 1.9rem; overflow-wrap: anywhere; }
+.fermer { flex: none; width: 48px; height: 48px; margin-right: -10px; border: 0; background: none; color: inherit; font: 2rem/1 system-ui, sans-serif; cursor: pointer; }
+.lien { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--rouge-fonce); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* L'addition glisse depuis la droite, comme un long ticket */
+.addition { width: min(460px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; border-top: 10px solid var(--rouge); animation: ticket .3s ease-out; }
+@keyframes ticket { from { transform: translateX(100%); } }
+.lignes { display: grid; }
+.lignes li { display: grid; grid-template-columns: minmax(0, 1fr) auto 6.6em; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 2px dashed #d8c8ab; }
+.lignes li > span { font-weight: 600; }
+.lignes strong { text-align: right; white-space: nowrap; }
+.lignes .quantite { justify-self: start; grid-template-columns: 40px 1.8em 40px; }
+.lignes .quantite button { height: 44px; }
+.total { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.15rem; }
+.total strong { font: 1.8rem/1 var(--enseigne); }
+.choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; border: 0; }
+.choix legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
+.choix label { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; border: 2px solid #d8c8ab; border-radius: 8px; cursor: pointer; }
+.choix label:has(:checked) { border-color: var(--rouge); background: #fdeedd; }
+.choix input { width: 20px; height: 20px; margin: 0; accent-color: var(--rouge); }
+
+.compte { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; border-radius: 10px; }
+.historique { display: grid; }
+.historique li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 2px dashed #d8c8ab; }
+.historique span { grid-column: 1 / -1; }
+
+@media (max-width: 400px) {
+    .lignes li { grid-template-columns: minmax(0, 1fr) auto; }
+    .lignes li > span { grid-column: 1 / -1; }
+}

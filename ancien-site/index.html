@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GoFood, le goût authentique de la cuisson : spécialités camerounaises cuisinées avec passion et livrées à Yaoundé.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="../frontend/public/images/gofood-logo-mark.png">
+    <title>GoFood — Le goût authentique de la cuisson</title>
+</head>
+<body>
+    <!-- Dégradés et couverts réutilisés dans les décors -->
+    <svg class="reserve" aria-hidden="true">
+        <defs>
+            <linearGradient id="mur" x2="0" y2="1"><stop stop-color="#7d2a18"/><stop offset="1" stop-color="#b5492a"/></linearGradient>
+            <linearGradient id="sol" x2="0" y2="1"><stop stop-color="#5e2f16"/><stop offset="1" stop-color="#8a4a22"/></linearGradient>
+            <linearGradient id="vitre" x2="0" y2="1"><stop stop-color="#e88a2a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+            <linearGradient id="faisceau" x2="0" y2="1"><stop stop-color="#ffdf94" stop-opacity=".5"/><stop offset="1" stop-color="#ffdf94" stop-opacity="0"/></linearGradient>
+            <radialGradient id="halo"><stop stop-color="#ffcf73" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf73" stop-opacity="0"/></radialGradient>
+            <clipPath id="clipsol"><path d="M0 650H1600V900H0Z"/></clipPath>
+            <symbol id="fourchette" viewBox="0 0 24 150"><path d="M4 2v38q0 12 6 14l-2 88q4 8 8 0l-2-88q6-2 6-14V2h-3v32h-3V2h-4v32H7V2z" fill="#e9e4da"/></symbol>
+            <symbol id="couteau" viewBox="0 0 24 150"><path d="M8 2q12 8 10 72h-4l2 68q-4 8-8 0z" fill="#e9e4da"/></symbol>
+        </defs>
+    </svg>
+    <header class="entete" id="haut">
+        <a class="logo" href="#accueil" aria-label="GoFood, retour à l'accueil">
+            <img src="../frontend/public/images/gofood-logo-mark.png" alt="GoFood" width="486" height="136">
+        </a>
+
+        <button class="menu_bouton" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="onglet" id="navigation" aria-label="Navigation principale">
+            <ul class="fonctionnalites">
+                <li><a href="#accueil" class="actif">Entrée</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#a-propos">Cuisine</a></li>
+                <li><a href="#livraison">Livraison</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="compte">
+                <a href="#" class="bouton bouton_jaune">Connexion</a>
+                <a href="#" class="bouton bouton_rouge">S'inscrire</a>
+            </div>
+        </nav>
+        <div class="progression" aria-hidden="true"></div>
+    </header>
+
+    <main>
+        <!-- ===== 1. LA FAÇADE ET LA SALLE ===== -->
+        <section class="entree_resto" id="accueil">
+            <span class="ancre" id="salle"></span>
+            <div class="scene">
+                <!-- La salle, visible derrière les portes -->
+                <div class="salle">
+                    <svg class="decor" viewBox="0 0 1600 900" aria-hidden="true">
+                        <rect width="1600" height="660" fill="url(#mur)"/>
+                        <rect y="500" width="1600" height="160" fill="#4a2413"/><path d="M0 500H1600V514H0Z" fill="#7a4020"/>
+                        <path d="M0 530H1600M100 530V650M300 530V650M500 530V650M700 530V650M900 530V650M1100 530V650M1300 530V650M1500 530V650" stroke="#331608" stroke-width="5"/>
+                        <path d="M0 650H1600V900H0Z" fill="url(#sol)"/>
+                        <path d="M800 400L-900 900M800 400L-300 900M800 400L200 900M800 400L560 900M800 400L1040 900M800 400L1400 900M800 400L1900 900M800 400L2500 900" stroke="#3a1a0b" stroke-width="3" clip-path="url(#clipsol)"/>
+                        <g><rect x="150" y="210" width="230" height="230" fill="#1d1a17"/><image href="../frontend/public/images/ndole.webp" x="164" y="224" width="202" height="202" preserveAspectRatio="xMidYMid slice"/></g>
+                        <g><rect x="1220" y="210" width="230" height="230" fill="#1d1a17"/><image href="../frontend/public/images/koki.jpg" x="1234" y="224" width="202" height="202" preserveAspectRatio="xMidYMid slice"/></g>
+                        <g transform="translate(60 650) scale(1.15)"><path d="M0 0Q-20-140-150-190-120-60 0 0Z" fill="#2f6b3d"/><path d="M0 0Q20-150 150-200 130-60 0 0Z" fill="#25562f"/><path d="M0 0Q-60-170-20-290 60-170 0 0Z" fill="#3d8049"/><path d="M0 0Q-40-60-150-80-90 0 0 0Z" fill="#1f4a28"/><path d="M0 0Q50-70 150-80 90 0 0 0Z" fill="#2f6b3d"/><path d="M-52 0H52L38 96H-38Z" fill="#c5531f"/><path d="M10 0H52L38 96H8Z" fill="#963a13"/></g><g transform="translate(1540 650) scale(1.15)"><path d="M0 0Q-20-140-150-190-120-60 0 0Z" fill="#2f6b3d"/><path d="M0 0Q20-150 150-200 130-60 0 0Z" fill="#25562f"/><path d="M0 0Q-60-170-20-290 60-170 0 0Z" fill="#3d8049"/><path d="M0 0Q-40-60-150-80-90 0 0 0Z" fill="#1f4a28"/><path d="M0 0Q50-70 150-80 90 0 0 0Z" fill="#2f6b3d"/><path d="M-52 0H52L38 96H-38Z" fill="#c5531f"/><path d="M10 0H52L38 96H8Z" fill="#963a13"/></g>
+                        <g class="lampe" style="--d:-1s;transform-origin:110px 0"><path d="M110 0V120" stroke="#1d0f09" stroke-width="4"/><path d="M-40 450L70 164H150L260 450Z" fill="url(#faisceau)"/><path d="M64 166Q70 120 110 116Q150 120 156 166Z" fill="#1d1a17"/><path d="M64 166Q70 120 110 116Q88 128 86 166Z" fill="#ffa812"/><ellipse cx="110" cy="167" rx="42" ry="8" fill="#ffe9b0"/></g><g class="lampe" style="--d:-2.2s;transform-origin:265px 0"><path d="M265 0V60" stroke="#1d0f09" stroke-width="4"/><path d="M115 390L225 104H305L415 390Z" fill="url(#faisceau)"/><path d="M219 106Q225 60 265 56Q305 60 311 106Z" fill="#1d1a17"/><path d="M219 106Q225 60 265 56Q243 68 241 106Z" fill="#ffa812"/><ellipse cx="265" cy="107" rx="42" ry="8" fill="#ffe9b0"/></g><g class="lampe" style="--d:-0.6s;transform-origin:640px 0"><path d="M640 0V80" stroke="#1d0f09" stroke-width="4"/><path d="M490 410L600 124H680L790 410Z" fill="url(#faisceau)"/><path d="M594 126Q600 80 640 76Q680 80 686 126Z" fill="#1d1a17"/><path d="M594 126Q600 80 640 76Q618 88 616 126Z" fill="#ffa812"/><ellipse cx="640" cy="127" rx="42" ry="8" fill="#ffe9b0"/></g><g class="lampe" style="--d:-1.7s;transform-origin:960px 0"><path d="M960 0V80" stroke="#1d0f09" stroke-width="4"/><path d="M810 410L920 124H1000L1110 410Z" fill="url(#faisceau)"/><path d="M914 126Q920 80 960 76Q1000 80 1006 126Z" fill="#1d1a17"/><path d="M914 126Q920 80 960 76Q938 88 936 126Z" fill="#ffa812"/><ellipse cx="960" cy="127" rx="42" ry="8" fill="#ffe9b0"/></g><g class="lampe" style="--d:-3s;transform-origin:1335px 0"><path d="M1335 0V60" stroke="#1d0f09" stroke-width="4"/><path d="M1185 390L1295 104H1375L1485 390Z" fill="url(#faisceau)"/><path d="M1289 106Q1295 60 1335 56Q1375 60 1381 106Z" fill="#1d1a17"/><path d="M1289 106Q1295 60 1335 56Q1313 68 1311 106Z" fill="#ffa812"/><ellipse cx="1335" cy="107" rx="42" ry="8" fill="#ffe9b0"/></g><g class="lampe" style="--d:-0.2s;transform-origin:1490px 0"><path d="M1490 0V120" stroke="#1d0f09" stroke-width="4"/><path d="M1340 450L1450 164H1530L1640 450Z" fill="url(#faisceau)"/><path d="M1444 166Q1450 120 1490 116Q1530 120 1536 166Z" fill="#1d1a17"/><path d="M1444 166Q1450 120 1490 116Q1468 128 1466 166Z" fill="#ffa812"/><ellipse cx="1490" cy="167" rx="42" ry="8" fill="#ffe9b0"/></g>
+                        <g transform="translate(310 610) scale(1)">
+<ellipse cx="0" cy="250" rx="250" ry="26" fill="#2a130a" opacity=".55"/>
+<path d="M-285 250V40q0-26 26-26h42q26 0 26 26v210h-16V150h-62v100z" fill="#2c160c"/><path d="M285 250V40q0-26-26-26h-42q-26 0-26 26v210h16V150h62v100z" fill="#2c160c"/>
+<path d="M-180 70Q-196 170-206 226q28 16 52 2 28 18 54 2 26 18 52 2 26 18 52 0 26 18 52 0 26 16 50 0 26 14 50-2-10-60-26-160z" fill="#f6ead6"/>
+<path d="M40 70h140q16 100 26 160-24 16-50 2-24 16-50 0-26 18-52 0z" fill="#dcc7a4"/>
+<ellipse cx="0" cy="70" rx="180" ry="32" fill="#fffaf0"/>
+<ellipse cx="-88" cy="70" rx="52" ry="11" fill="#e2d2b6"/><ellipse cx="-88" cy="67" rx="52" ry="11" fill="#fff"/><ellipse cx="-88" cy="66" rx="32" ry="6" fill="#4d6b2c"/>
+<ellipse cx="88" cy="70" rx="52" ry="11" fill="#e2d2b6"/><ellipse cx="88" cy="67" rx="52" ry="11" fill="#fff"/><ellipse cx="88" cy="66" rx="32" ry="6" fill="#c5531f"/>
+<rect x="-9" y="22" width="18" height="50" rx="3" fill="#d93022"/><path class="flamme" d="M0-12q13 18 0 32-13-14 0-32z" fill="#ffc629"/>
+</g><g transform="translate(1290 610) scale(1)">
+<ellipse cx="0" cy="250" rx="250" ry="26" fill="#2a130a" opacity=".55"/>
+<path d="M-285 250V40q0-26 26-26h42q26 0 26 26v210h-16V150h-62v100z" fill="#2c160c"/><path d="M285 250V40q0-26-26-26h-42q-26 0-26 26v210h16V150h62v100z" fill="#2c160c"/>
+<path d="M-180 70Q-196 170-206 226q28 16 52 2 28 18 54 2 26 18 52 2 26 18 52 0 26 18 52 0 26 16 50 0 26 14 50-2-10-60-26-160z" fill="#f6ead6"/>
+<path d="M40 70h140q16 100 26 160-24 16-50 2-24 16-50 0-26 18-52 0z" fill="#dcc7a4"/>
+<ellipse cx="0" cy="70" rx="180" ry="32" fill="#fffaf0"/>
+<ellipse cx="-88" cy="70" rx="52" ry="11" fill="#e2d2b6"/><ellipse cx="-88" cy="67" rx="52" ry="11" fill="#fff"/><ellipse cx="-88" cy="66" rx="32" ry="6" fill="#4d6b2c"/>
+<ellipse cx="88" cy="70" rx="52" ry="11" fill="#e2d2b6"/><ellipse cx="88" cy="67" rx="52" ry="11" fill="#fff"/><ellipse cx="88" cy="66" rx="32" ry="6" fill="#c5531f"/>
+<rect x="-9" y="22" width="18" height="50" rx="3" fill="#d93022"/><path class="flamme" d="M0-12q13 18 0 32-13-14 0-32z" fill="#ffc629"/>
+</g><g transform="translate(800 730) scale(0.72)">
+<ellipse cx="0" cy="250" rx="250" ry="26" fill="#2a130a" opacity=".55"/>
+<path d="M-285 250V40q0-26 26-26h42q26 0 26 26v210h-16V150h-62v100z" fill="#2c160c"/><path d="M285 250V40q0-26-26-26h-42q-26 0-26 26v210h16V150h62v100z" fill="#2c160c"/>
+<path d="M-180 70Q-196 170-206 226q28 16 52 2 28 18 54 2 26 18 52 2 26 18 52 0 26 18 52 0 26 16 50 0 26 14 50-2-10-60-26-160z" fill="#f6ead6"/>
+<path d="M40 70h140q16 100 26 160-24 16-50 2-24 16-50 0-26 18-52 0z" fill="#dcc7a4"/>
+<ellipse cx="0" cy="70" rx="180" ry="32" fill="#fffaf0"/>
+<ellipse cx="-88" cy="70" rx="52" ry="11" fill="#e2d2b6"/><ellipse cx="-88" cy="67" rx="52" ry="11" fill="#fff"/><ellipse cx="-88" cy="66" rx="32" ry="6" fill="#4d6b2c"/>
+<ellipse cx="88" cy="70" rx="52" ry="11" fill="#e2d2b6"/><ellipse cx="88" cy="67" rx="52" ry="11" fill="#fff"/><ellipse cx="88" cy="66" rx="32" ry="6" fill="#c5531f"/>
+<rect x="-9" y="22" width="18" height="50" rx="3" fill="#d93022"/><path class="flamme" d="M0-12q13 18 0 32-13-14 0-32z" fill="#ffc629"/>
+</g>
+                    </svg>
+                    <div class="salle_texte">
+                        <h1>Le goût authentique de la cuisson</h1>
+                        <p>Entrez, installez-vous. Des recettes généreuses, des ingrédients frais et la chaleur d'un repas partagé à Yaoundé.</p>
+                        <div class="actions">
+                            <a href="#menu" class="bouton bouton_jaune">Voir la carte</a>
+                            <a href="tel:+237696922124" class="bouton bouton_clair">Appeler pour commander</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- La façade : le mur est percé à l'endroit de la porte -->
+                <div class="facade">
+                    <div class="decor">
+                        <svg viewBox="0 0 1600 900" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M0 0H1600V900H0ZM630 345V775H970V345Z" fill="#26201c"/>
+                            <path d="M0 40H1600M0 80H1600M0 120H1600M0 160H1600M0 200H1600" stroke="#302823" stroke-width="3"/>
+                            <g fill="#ffcf73"><path d="M150 0H290V130H150ZM1310 0H1450V130H1310Z"/></g><g stroke="#15100d" stroke-width="9" fill="none"><path d="M150 0V130H290V0M220 0V130M1310 0V130H1450V0M1380 0V130"/></g>
+                            <path d="M0 345H630V775H0ZM970 345H1600V775H970Z" fill="#6d2616"/><path d="M0 700H630V775H0ZM970 700H1600V775H970Z" fill="#481709"/>
+                            <g transform="translate(215 380)"><rect width="330" height="310" fill="#1a0f09"/><rect x="14" y="14" width="302" height="282" fill="url(#vitre)"/>
+<path d="M95 14V84M235 14V104" stroke="#3a1c0e" stroke-width="4"/><path d="M65 112q4-30 30-30t30 30zM205 132q4-30 30-30t30 30z" fill="#7d2e1c"/>
+<path d="M14 296V236h60l8-46q2-12 14-12h22q12 0 14 12l8 46h52l8-46q2-12 14-12h22q12 0 14 12l8 46h58v60z" fill="#5a2a12"/>
+<path d="M165 14V296M14 112H316" stroke="#1a0f09" stroke-width="9"/><rect x="-12" y="306" width="354" height="18" fill="#3a2012"/></g><g transform="translate(1055 380)"><rect width="330" height="310" fill="#1a0f09"/><rect x="14" y="14" width="302" height="282" fill="url(#vitre)"/>
+<path d="M95 14V84M235 14V104" stroke="#3a1c0e" stroke-width="4"/><path d="M65 112q4-30 30-30t30 30zM205 132q4-30 30-30t30 30z" fill="#7d2e1c"/>
+<path d="M14 296V236h60l8-46q2-12 14-12h22q12 0 14 12l8 46h52l8-46q2-12 14-12h22q12 0 14 12l8 46h58v60z" fill="#5a2a12"/>
+<path d="M165 14V296M14 112H316" stroke="#1a0f09" stroke-width="9"/><rect x="-12" y="306" width="354" height="18" fill="#3a2012"/></g>
+                            <path d="M606 330H994V775H970V345H630V775H606Z" fill="#3a2012"/>
+                            <!-- enseigne -->
+                            <rect x="585" y="212" width="430" height="118" rx="8" fill="#0f0d0b"/><rect x="593" y="220" width="414" height="102" rx="4" fill="none" stroke="#ffa812" stroke-width="2.5"/>
+                            <!-- stores -->
+                            <g><path d="M195 330H232V398Q213.5 424 195 398Z" fill="#d93022"/><path d="M232 330H269V398Q250.5 424 232 398Z" fill="#fff1d6"/><path d="M269 330H306V398Q287.5 424 269 398Z" fill="#d93022"/><path d="M306 330H343V398Q324.5 424 306 398Z" fill="#fff1d6"/><path d="M343 330H380V398Q361.5 424 343 398Z" fill="#d93022"/><path d="M380 330H417V398Q398.5 424 380 398Z" fill="#fff1d6"/><path d="M417 330H454V398Q435.5 424 417 398Z" fill="#d93022"/><path d="M454 330H491V398Q472.5 424 454 398Z" fill="#fff1d6"/><path d="M491 330H528V398Q509.5 424 491 398Z" fill="#d93022"/><path d="M528 330H565V398Q546.5 424 528 398Z" fill="#fff1d6"/><path d="M1035 330H1072V398Q1053.5 424 1035 398Z" fill="#d93022"/><path d="M1072 330H1109V398Q1090.5 424 1072 398Z" fill="#fff1d6"/><path d="M1109 330H1146V398Q1127.5 424 1109 398Z" fill="#d93022"/><path d="M1146 330H1183V398Q1164.5 424 1146 398Z" fill="#fff1d6"/><path d="M1183 330H1220V398Q1201.5 424 1183 398Z" fill="#d93022"/><path d="M1220 330H1257V398Q1238.5 424 1220 398Z" fill="#fff1d6"/><path d="M1257 330H1294V398Q1275.5 424 1257 398Z" fill="#d93022"/><path d="M1294 330H1331V398Q1312.5 424 1294 398Z" fill="#fff1d6"/><path d="M1331 330H1368V398Q1349.5 424 1331 398Z" fill="#d93022"/><path d="M1368 330H1405V398Q1386.5 424 1368 398Z" fill="#fff1d6"/><path d="M195 330H565V344H195ZM1035 330H1405V344H1035Z" fill="#15100d" opacity=".35"/></g>
+                            <!-- lanternes -->
+                            <g><circle cx="585" cy="440" r="80" fill="url(#halo)"/><circle cx="1015" cy="440" r="80" fill="url(#halo)"/><path d="M572 410H598L604 460H566ZM1002 410H1028L1034 460H996Z" fill="#ffd98a" stroke="#15100d" stroke-width="5"/></g>
+                            <!-- trottoir et marches -->
+                            <path d="M0 775H1600V900H0Z" fill="#3b3430"/><path d="M590 775H1010L1040 806H560Z" fill="#8b7a69"/><path d="M560 806H1040V824H560Z" fill="#5d5046"/><path d="M520 824H1080L1110 900H490Z" fill="#514740"/>
+                            <path d="M630 775H970L1080 900H520Z" fill="#ffcf73" opacity=".22"/>
+                            <g transform="translate(120 690) scale(0.95)"><path d="M0 0Q-20-140-150-190-120-60 0 0Z" fill="#2f6b3d"/><path d="M0 0Q20-150 150-200 130-60 0 0Z" fill="#25562f"/><path d="M0 0Q-60-170-20-290 60-170 0 0Z" fill="#3d8049"/><path d="M0 0Q-40-60-150-80-90 0 0 0Z" fill="#1f4a28"/><path d="M0 0Q50-70 150-80 90 0 0 0Z" fill="#2f6b3d"/><path d="M-52 0H52L38 96H-38Z" fill="#c5531f"/><path d="M10 0H52L38 96H8Z" fill="#963a13"/></g><g transform="translate(1480 690) scale(0.95)"><path d="M0 0Q-20-140-150-190-120-60 0 0Z" fill="#2f6b3d"/><path d="M0 0Q20-150 150-200 130-60 0 0Z" fill="#25562f"/><path d="M0 0Q-60-170-20-290 60-170 0 0Z" fill="#3d8049"/><path d="M0 0Q-40-60-150-80-90 0 0 0Z" fill="#1f4a28"/><path d="M0 0Q50-70 150-80 90 0 0 0Z" fill="#2f6b3d"/><path d="M-52 0H52L38 96H-38Z" fill="#c5531f"/><path d="M10 0H52L38 96H8Z" fill="#963a13"/></g>
+                            <!-- ardoise -->
+                            <g transform="translate(415 600)"><path d="M0 200L14 0H150L164 200H146L140 170H24L18 200Z" fill="#5a3218"/><path d="M26 14H138L148 158H16Z" fill="#1b211d"/><g fill="#fff1d6" font-family="Shrikhand,Georgia,serif" text-anchor="middle"><text x="82" y="48" font-size="23" fill="#ffc629">À la carte</text><text x="82" y="82" font-size="20">Ndolé</text><text x="82" y="110" font-size="20">Eru</text><text x="82" y="138" font-size="20">Koki</text></g></g>
+                        </svg>
+                        <img class="enseigne" src="../frontend/public/images/gofood-logo-mark.png" alt="GoFood" width="486" height="136">
+                        <div class="porte" aria-hidden="true"><div class="vantail gauche"><svg viewBox="0 0 170 430" preserveAspectRatio="none"><rect width="170" height="430" fill="#8a3b1b"/><rect x="0" y="0" width="170" height="430" fill="none" stroke="#5e2510" stroke-width="10"/><path d="M26 250V82Q26 28 85 28T144 82V250Z" fill="#ffcf73"/><path d="M26 250V82Q26 28 85 28T144 82V250Z" fill="none" stroke="#5e2510" stroke-width="8"/><path d="M85 28V250M26 140H144" stroke="#5e2510" stroke-width="6"/><rect x="26" y="280" width="118" height="116" fill="#a34a24"/><path d="M26 396V280H144L132 292H38V384Z" fill="#5e2510"/><rect x="150" y="236" width="8" height="66" rx="4" fill="#ffc629"/></svg></div><div class="vantail droite"><svg viewBox="0 0 170 430" preserveAspectRatio="none"><rect width="170" height="430" fill="#8a3b1b"/><rect x="0" y="0" width="170" height="430" fill="none" stroke="#5e2510" stroke-width="10"/><path d="M26 250V82Q26 28 85 28T144 82V250Z" fill="#ffcf73"/><path d="M26 250V82Q26 28 85 28T144 82V250Z" fill="none" stroke="#5e2510" stroke-width="8"/><path d="M85 28V250M26 140H144" stroke="#5e2510" stroke-width="6"/><rect x="26" y="280" width="118" height="116" fill="#a34a24"/><path d="M26 396V280H144L132 292H38V384Z" fill="#5e2510"/><rect x="12" y="236" width="8" height="66" rx="4" fill="#ffc629"/></svg></div></div>
+                    </div>
+                    <div class="seuil">
+                        <a href="#salle" class="bouton bouton_jaune" id="pousser">Pousser la porte</a>
+                        <a href="#menu" class="lien_direct">Aller directement à la carte</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 2. LA TABLE : LA CARTE ===== -->
+        <section class="piece table_bois" id="menu">
+            <p class="panneau"><span>La table</span></p>
+            <div class="contenu">
+                <div class="titre">
+                    <h2>Nos plats sont servis</h2>
+                    <p>Six recettes généreuses, préparées avec des ingrédients frais. Choisissez votre assiette, prix en FCFA.</p>
+                </div>
+                <div class="plats">
+                <article class="plat">
+                    <div class="couvert">
+                        <svg class="fourchette" viewBox="0 0 24 150" aria-hidden="true"><use href="#fourchette"/></svg>
+                        <div class="assiette">
+                            <img src="../frontend/public/images/eru.avif" alt="Plat traditionnel d'eru" loading="lazy">
+                            <span class="cloche" aria-hidden="true"></span>
+                        </div>
+                        <svg class="couteau" viewBox="0 0 24 150" aria-hidden="true"><use href="#couteau"/></svg>
+                        <span class="etiquette">Le favori</span>
+                    </div>
+                    <div class="plat_texte">
+                        <h3>Eru</h3>
+                        <strong class="prix">4 500 FCFA</strong>
+                        <p>Eru mijoté, water fufu et saveurs du terroir.</p>
+                        <a href="#contact" class="bouton bouton_rouge" data-plat="Eru" aria-label="Commander : Eru">Commander</a>
+                    </div>
+                </article>
+                <article class="plat">
+                    <div class="couvert">
+                        <svg class="fourchette" viewBox="0 0 24 150" aria-hidden="true"><use href="#fourchette"/></svg>
+                        <div class="assiette">
+                            <img src="../frontend/public/images/ndole.webp" alt="Plat de ndolé accompagné" loading="lazy">
+                            <span class="cloche" aria-hidden="true"></span>
+                        </div>
+                        <svg class="couteau" viewBox="0 0 24 150" aria-hidden="true"><use href="#couteau"/></svg>
+                        <span class="etiquette">Classique</span>
+                    </div>
+                    <div class="plat_texte">
+                        <h3>Ndolé</h3>
+                        <strong class="prix">4 000 FCFA</strong>
+                        <p>Le classique camerounais, riche et délicatement parfumé.</p>
+                        <a href="#contact" class="bouton bouton_rouge" data-plat="Ndolé" aria-label="Commander : Ndolé">Commander</a>
+                    </div>
+                </article>
+                <article class="plat">
+                    <div class="couvert">
+                        <svg class="fourchette" viewBox="0 0 24 150" aria-hidden="true"><use href="#fourchette"/></svg>
+                        <div class="assiette">
+                            <img src="../frontend/public/images/poulet-dg.jpg" alt="Assiette de poulet DG" loading="lazy">
+                            <span class="cloche" aria-hidden="true"></span>
+                        </div>
+                        <svg class="couteau" viewBox="0 0 24 150" aria-hidden="true"><use href="#couteau"/></svg>
+                    </div>
+                    <div class="plat_texte">
+                        <h3>Poulet DG</h3>
+                        <strong class="prix">5 000 FCFA</strong>
+                        <p>Poulet tendre, plantain mûr et légumes sautés.</p>
+                        <a href="#contact" class="bouton bouton_rouge" data-plat="Poulet DG" aria-label="Commander : Poulet DG">Commander</a>
+                    </div>
+                </article>
+                <article class="plat">
+                    <div class="couvert">
+                        <svg class="fourchette" viewBox="0 0 24 150" aria-hidden="true"><use href="#fourchette"/></svg>
+                        <div class="assiette">
+                            <img src="../frontend/public/images/poisson-braise.jpg" alt="Poisson braisé accompagné" loading="lazy">
+                            <span class="cloche" aria-hidden="true"></span>
+                        </div>
+                        <svg class="couteau" viewBox="0 0 24 150" aria-hidden="true"><use href="#couteau"/></svg>
+                        <span class="etiquette">Au feu de bois</span>
+                    </div>
+                    <div class="plat_texte">
+                        <h3>Poisson braisé</h3>
+                        <strong class="prix">4 500 FCFA</strong>
+                        <p>Poisson grillé au feu, relevé de sa marinade maison.</p>
+                        <a href="#contact" class="bouton bouton_rouge" data-plat="Poisson braisé" aria-label="Commander : Poisson braisé">Commander</a>
+                    </div>
+                </article>
+                <article class="plat">
+                    <div class="couvert">
+                        <svg class="fourchette" viewBox="0 0 24 150" aria-hidden="true"><use href="#fourchette"/></svg>
+                        <div class="assiette">
+                            <img src="../frontend/public/images/koki.jpg" alt="Koki traditionnel" loading="lazy">
+                            <span class="cloche" aria-hidden="true"></span>
+                        </div>
+                        <svg class="couteau" viewBox="0 0 24 150" aria-hidden="true"><use href="#couteau"/></svg>
+                    </div>
+                    <div class="plat_texte">
+                        <h3>Koki</h3>
+                        <strong class="prix">2 000 FCFA</strong>
+                        <p>Un gâteau de haricots fondant, cuit à la vapeur.</p>
+                        <a href="#contact" class="bouton bouton_rouge" data-plat="Koki" aria-label="Commander : Koki">Commander</a>
+                    </div>
+                </article>
+                <article class="plat">
+                    <div class="couvert">
+                        <svg class="fourchette" viewBox="0 0 24 150" aria-hidden="true"><use href="#fourchette"/></svg>
+                        <div class="assiette">
+                            <img src="../frontend/public/images/okok.jpg" alt="Plat d'okok" loading="lazy">
+                            <span class="cloche" aria-hidden="true"></span>
+                        </div>
+                        <svg class="couteau" viewBox="0 0 24 150" aria-hidden="true"><use href="#couteau"/></svg>
+                    </div>
+                    <div class="plat_texte">
+                        <h3>Okok</h3>
+                        <strong class="prix">2 500 FCFA</strong>
+                        <p>Feuilles d'okok cuisinées dans une sauce onctueuse.</p>
+                        <a href="#contact" class="bouton bouton_rouge" data-plat="Okok" aria-label="Commander : Okok">Commander</a>
+                    </div>
+                </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 3. LA CUISINE ===== -->
+        <section class="piece cuisine" id="a-propos">
+            <p class="panneau"><span>La cuisine</span></p>
+            <div class="contenu">
+                <div class="passe">
+                    <figure class="passe_plat">
+                        <img src="../frontend/public/images/cheffe.png" alt="Notre cheffe préparant des plantains" loading="lazy">
+                        <i aria-hidden="true"></i><i aria-hidden="true"></i>
+                    </figure>
+                    <div class="cuisine_texte">
+                        <h2>Une cuisine du cœur, servie avec le sourire</h2>
+                        <p>Chez GoFood, chaque plat raconte le Cameroun. Nos cuisiniers travaillent les produits frais du marché d'Odza pour retrouver le goût des recettes de famille : le ndolé du dimanche, le poisson braisé du soir, le koki partagé entre amis.</p>
+                        <p>En salle comme à la livraison, notre équipe veille à ce que votre repas arrive comme il est sorti de la cuisine : chaud, généreux et préparé avec soin.</p>
+                        <img class="service" src="../frontend/public/images/serveur.jpg" alt="Un serveur GoFood apportant un plat" loading="lazy">
+                    </div>
+                </div>
+                <div class="commandes">
+                    <h3 class="commandes_titre">Votre commande, étape par étape</h3>
+                    <ol class="tickets">
+                        <li><h4>Vous choisissez</h4><p>Parcourez nos spécialités, découvrez les ingrédients et choisissez votre plat préféré.</p></li>
+                        <li><h4>Vous commandez</h4><p>Sélectionnez vos plats et préparez facilement votre commande, sans vous déplacer.</p></li>
+                        <li><h4>Vous dégustez</h4><p>Profitez de plats cuisinés avec soin et livrés pour être dégustés bien chauds.</p></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 4. LE COMPTOIR : LIVRAISON ===== -->
+        <section class="piece comptoir" id="livraison">
+            <p class="panneau"><span>Le comptoir</span></p>
+            <div class="contenu">
+                <div>
+                    <h2>Votre plat préféré, livré chez vous</h2>
+                    <p>Passez commande par téléphone ou via le formulaire : nous préparons votre plat à la minute et nous vous le livrons partout à Yaoundé.</p>
+                    <a href="tel:+237696922124" class="telephone">+237 696 922 124</a>
+                </div>
+                <div class="affiche"><img src="../frontend/public/images/livraison.jpg" alt="Illustration d'un livreur à scooter" loading="lazy"></div>
+            </div>
+            <div class="plan_comptoir" aria-hidden="true"></div>
+        </section>
+
+        <!-- ===== 5. L'ACCUEIL : CONTACT ===== -->
+        <section class="piece reception" id="contact">
+            <p class="panneau"><span>L'accueil</span></p>
+            <div class="contenu">
+                <div class="livre">
+                    <div class="page">
+                        <h2>Écrivez&#8209;nous dans le livre d'accueil</h2>
+                        <p>Une question, une commande ou une demande particulière ? Envoyez-nous un message.</p>
+                        <ul class="contact_infos">
+                        <li>
+                            <span class="contact_icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                            </span>
+                            <div><span>Adresse</span><p>Yaoundé, Petit marché d'Odza</p></div>
+                        </li>
+                        <li>
+                            <span class="contact_icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+                            </span>
+                            <div><span>Téléphone</span><a href="tel:+237696922124">+237 696 922 124</a></div>
+                        </li>
+                    </ul>
+                    </div>
+                    <div class="page">
+                        <form class="contact_formulaire" id="formulaire">
+                    <div class="champs_ligne">
+                        <label>
+                            Votre nom
+                            <input type="text" name="nom" placeholder="Ex. Amélie" autocomplete="name" required>
+                        </label>
+                        <label>
+                            Votre e-mail
+                            <input type="email" name="email" placeholder="vous@exemple.com" autocomplete="email" required>
+                        </label>
+                    </div>
+                    <label>
+                        Votre message
+                        <textarea name="message" id="message" rows="5" placeholder="Écrivez votre message ici..." required></textarea>
+                    </label>
+                    <button type="submit" class="bouton bouton_rouge bouton_grand">Envoyer le message <span aria-hidden="true">→</span></button>
+                    <p class="formulaire_retour" role="status" aria-live="polite"></p>
+                </form>
+                    </div>
+                </div>
+                <div class="localisation" id="localisation">
+                <div class="localisation_texte">
+                    <h3>La boutique, au Petit marché d'Odza</h3>
+                    <p>Venez récupérer votre commande sur place ou laissez-vous guider jusqu'à nous depuis votre position actuelle.</p>
+                    <div class="localisation_actions">
+                        <button type="button" class="bouton bouton_jaune bouton_grand" id="itineraire">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg>
+                            Itinéraire depuis ma position
+                        </button>
+                        <a class="bouton bouton_contour bouton_grand" id="ouvrir_carte" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Petit+march%C3%A9+d%27Odza%2C+Yaound%C3%A9">Ouvrir dans Google Maps</a>
+                    </div>
+                    <p class="localisation_statut" id="statut_position" role="status" aria-live="polite"></p>
+                </div>
+                <div class="localisation_carte">
+                    <iframe id="carte" title="Carte : GoFood, Petit marché d'Odza, Yaoundé" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.google.com/maps?q=Petit+march%C3%A9+d%27Odza%2C+Yaound%C3%A9&amp;z=16&amp;output=embed"></iframe>
+                </div>
+            </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p class="paillasson">À bientôt chez GoFood</p>
+        <div class="footer_principal">
+            <div class="footer_marque">
+                <img src="../frontend/public/images/gofood-logo.png" alt="GoFood — Le goût authentique de la cuisson" width="508" height="186" loading="lazy">
+            </div>
+            <nav class="footer_liens" aria-label="Liens du pied de page">
+                <a href="#accueil">Entrée</a>
+                <a href="#menu">Menu</a>
+                <a href="#a-propos">Cuisine</a>
+                <a href="#livraison">Livraison</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="footer_coordonnees">
+                <div>
+                    <span>Adresse</span>
+                    <p>Yaoundé, Petit marché d'Odza</p>
+                </div>
+                <div>
+                    <span>Téléphone</span>
+                    <a href="tel:+237696922124">+237 696 922 124</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer_bas">
+            <p class="footer_droits">© <span id="annee">2026</span> GoFood. Tous droits réservés.</p>
+            <a href="#haut" class="retour_haut">Retour en haut ↑</a>
+        </div>
+    </footer>
+
+    <script>
+        const animationsReduites = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ===== Menu mobile =====
+        const boutonMenu = document.querySelector('.menu_bouton');
+        const navigation = document.getElementById('navigation');
+        boutonMenu.addEventListener('click', () => {
+            const ouvert = navigation.classList.toggle('ouvert');
+            boutonMenu.setAttribute('aria-expanded', ouvert);
+            boutonMenu.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+        });
+        navigation.querySelectorAll('a').forEach(lien => lien.addEventListener('click', () => {
+            navigation.classList.remove('ouvert');
+            boutonMenu.setAttribute('aria-expanded', 'false');
+        }));
+
+        // ===== Lien actif selon la section visible =====
+        const liens = document.querySelectorAll('.fonctionnalites a');
+        const sections = [...liens].map(l => document.querySelector(l.getAttribute('href')));
+        const suivi = new IntersectionObserver(entrees => {
+            entrees.forEach(e => {
+                if (e.isIntersecting) {
+                    liens.forEach(l => l.classList.toggle('actif', l.getAttribute('href') === '#' + e.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach(s => s && suivi.observe(s));
+
+        // ===== La visite : la porte s'ouvre et on avance dans la salle =====
+        const entreeResto = document.querySelector('.entree_resto');
+        const scene = document.querySelector('.scene');
+        const facade = document.querySelector('.facade');
+        const progression = document.querySelector('.progression');
+        const borner = v => Math.min(1, Math.max(0, v));
+        if (!animationsReduites) document.documentElement.classList.add('visite');
+
+        let enAttente = false;
+        function surDefilement() {
+            enAttente = false;
+            const y = window.scrollY;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progression.style.transform = `scaleX(${max > 0 ? borner(y / max) : 0})`;
+            if (animationsReduites) return;
+            const p = borner(y / (entreeResto.offsetHeight - window.innerHeight));
+            const marche = borner((p - 0.2) / 0.55);
+            scene.style.setProperty('--ouverture', borner(p / 0.4));
+            scene.style.setProperty('--zoom', 1 + marche * marche * 4.5);
+            scene.style.setProperty('--facade', 1 - borner((p - 0.62) / 0.13));
+            scene.style.setProperty('--recul', 0.86 + 0.14 * marche);
+            scene.style.setProperty('--texte', borner((p - 0.62) / 0.2));
+            scene.classList.toggle('dedans', p >= 0.75 && y < entreeResto.offsetHeight);
+            facade.inert = p > 0.6;
+            facade.style.visibility = p >= 0.75 ? 'hidden' : '';
+        }
+        function demander() {
+            if (!enAttente) { enAttente = true; requestAnimationFrame(surDefilement); }
+        }
+        window.addEventListener('scroll', demander, { passive: true });
+        window.addEventListener('resize', demander);
+        surDefilement();
+
+        // ===== Chaque pièce s'anime quand on y entre =====
+        const arrivee = new IntersectionObserver(entrees => {
+            entrees.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('vu'); arrivee.unobserve(e.target); }
+            });
+        }, { threshold: 0.25 });
+        document.querySelectorAll('.panneau, .plat, .tickets').forEach(el => arrivee.observe(el));
+
+        // ===== Effet d'onde sur les boutons =====
+        document.querySelectorAll('.bouton').forEach(bouton => bouton.addEventListener('click', e => {
+            if (animationsReduites) return;
+            const rect = bouton.getBoundingClientRect();
+            const onde = document.createElement('span');
+            onde.className = 'onde';
+            onde.style.left = `${e.clientX - rect.left}px`;
+            onde.style.top = `${e.clientY - rect.top}px`;
+            bouton.appendChild(onde);
+            onde.addEventListener('animationend', () => onde.remove());
+        }));
+
+        // ===== Bouton « Commander » : ajoute le plat au message sans effacer le texte du client =====
+        const message = document.getElementById('message');
+        const plats = [];
+        let texteAuto = '';
+        document.querySelectorAll('[data-plat]').forEach(bouton => bouton.addEventListener('click', () => {
+            if (!message.value.includes(texteAuto) || !message.value) { plats.length = 0; texteAuto = ''; }
+            if (!plats.includes(bouton.dataset.plat)) plats.push(bouton.dataset.plat);
+            const nouveau = `Bonjour, je souhaite commander : ${plats.join(', ')}.`;
+            message.value = texteAuto
+                ? message.value.replace(texteAuto, () => nouveau)
+                : [message.value.trim(), nouveau].filter(Boolean).join('\n');
+            texteAuto = nouveau;
+            setTimeout(() => message.focus({ preventScroll: true }), 600);
+        }));
+
+        // ===== Formulaire de contact (démonstration, sans serveur) =====
+        const formulaire = document.getElementById('formulaire');
+        formulaire.addEventListener('submit', evenement => {
+            evenement.preventDefault();
+            formulaire.querySelector('.formulaire_retour').textContent = 'Merci ! Votre message a bien été pris en compte, nous vous répondrons rapidement.';
+            formulaire.reset();
+        });
+
+        // ===== Localisation : itinéraire depuis la position actuelle =====
+        const BOUTIQUE = "Petit marché d'Odza, Yaoundé";
+        const boutonItineraire = document.getElementById('itineraire');
+        const statut = document.getElementById('statut_position');
+        const carte = document.getElementById('carte');
+        boutonItineraire.addEventListener('click', () => {
+            if (!('geolocation' in navigator)) {
+                statut.textContent = "Votre navigateur ne permet pas la géolocalisation.";
+                return;
+            }
+            statut.textContent = 'Recherche de votre position…';
+            boutonItineraire.disabled = true;
+            navigator.geolocation.getCurrentPosition(position => {
+                const { latitude, longitude } = position.coords;
+                const depart = `${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+                const destination = encodeURIComponent(BOUTIQUE);
+                // Affiche le trajet dans la carte intégrée
+                carte.src = `https://maps.google.com/maps?saddr=${depart}&daddr=${destination}&output=embed`;
+                statut.innerHTML = `Position trouvée. <a href="https://www.google.com/maps/dir/?api=1&origin=${depart}&destination=${destination}&travelmode=driving" target="_blank" rel="noopener">Ouvrir l'itinéraire complet →</a>`;
+                boutonItineraire.disabled = false;
+            }, erreur => {
+                statut.textContent = erreur.code === erreur.PERMISSION_DENIED
+                    ? "Accès à la position refusé. Autorisez la localisation dans votre navigateur pour voir l'itinéraire."
+                    : "Impossible de déterminer votre position pour le moment.";
+                boutonItineraire.disabled = false;
+            }, { enableHighAccuracy: true, timeout: 10000 });
+        });
+
+        document.getElementById('annee').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

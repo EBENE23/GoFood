@@ -1,0 +1,156 @@
+/* GoFood : la page se visite comme un restaurant.
+   Façade → salle → table (carte) → cuisine → comptoir → accueil */
+:root {
+    --nuit: #15110e;
+    --mur: #7d2a18;
+    --rouge: #c9281b;
+    --rouge-fonce: #a51d12;
+    --jaune: #ffc629;
+    --orange: #ffa812;
+    --creme: #fff6e6;
+    --encre: #2a160c;
+    --bois: #5e2f16;
+    --feuille: #17452f;
+    --lin: #fffdf8;
+    --gouttiere: max(16px, 5vw, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --entete: 64px;
+    --enseigne: 'Shrikhand', Georgia, serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--entete); -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--nuit);
+    color: var(--creme);
+    font: 16px/1.6 'Poppins', system-ui, sans-serif;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2 { font-family: var(--enseigne); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4vw, 3.1rem); }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+.reserve { position: absolute; width: 0; height: 0; }
+
+/* ===== Boutons ===== */
+.bouton {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .16s, transform .16s;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton:active { transform: scale(.97); }
+.bouton:disabled { opacity: .6; cursor: progress; transform: none; }
+.bouton_jaune { background: var(--jaune); color: var(--encre); }
+.bouton_jaune:hover { background: #ffd65e; }
+.bouton_rouge { background: var(--rouge); color: #fff; }
+.bouton_rouge:hover { background: var(--rouge-fonce); }
+.bouton_clair { background: var(--creme); color: var(--encre); }
+.bouton_clair:hover { background: #fff; }
+.bouton_sombre { background: #352a22; color: var(--creme); }
+.bouton_sombre:hover { background: #4a3b30; }
+.bouton_contour { background: none; border: 2px solid currentColor; color: var(--encre); }
+
+/* ===== En-tête ===== */
+.entete {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(12px, 2.4vw, 32px);
+    height: var(--entete);
+    padding-inline: var(--gouttiere);
+    background: var(--nuit);
+}
+.logo img { width: 132px; filter: drop-shadow(0 0 .5px var(--orange)) drop-shadow(0 0 .5px var(--orange)); }
+.onglet { display: flex; align-items: center; justify-content: flex-end; gap: clamp(8px, 1.8vw, 24px); }
+.pieces_liens { display: flex; }
+.pieces_liens a { display: flex; align-items: center; min-height: 44px; padding: 0 clamp(8px, 1vw, 14px); font-size: .95rem; font-weight: 500; text-decoration: none; }
+.pieces_liens a:hover, .pieces_liens a[aria-current] { color: var(--jaune); }
+.compte_boutons { display: flex; gap: 8px; }
+.entete .bouton { min-height: 44px; padding: 6px 16px; font-size: .95rem; }
+.tronque { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pastille { min-width: 26px; padding: 0 7px; border-radius: 13px; background: var(--encre); color: var(--jaune); line-height: 26px; animation: pastille .35s ease-out; }
+@keyframes pastille { 40% { transform: scale(1.35); } }
+.progression { position: absolute; inset: auto 0 0; height: 3px; background: var(--orange); transform: scaleX(var(--progression, 0)); transform-origin: left; }
+.menu_bouton { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 48px; height: 48px; margin-right: -12px; border: 0; background: none; cursor: pointer; }
+.menu_bouton span { width: 24px; height: 3px; border-radius: 2px; background: var(--jaune); transition: transform .2s, opacity .2s; }
+.menu_bouton[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu_bouton[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu_bouton[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ===== Formulaires (livre d'accueil, addition, compte) ===== */
+.formulaire { display: grid; gap: 18px; }
+.champs_ligne { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 18px; }
+.formulaire label { display: grid; gap: 4px; font-weight: 600; }
+.formulaire input:not([type=radio]), .formulaire textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 2px solid #8a5a34;
+    border-radius: 4px 4px 0 0;
+    background: #f8eeda;
+    color: var(--encre);
+    font: inherit;
+    font-weight: 400;
+}
+.formulaire textarea { display: block; resize: vertical; }
+.formulaire ::placeholder { color: #7a5d45; opacity: 1; }
+.formulaire .bouton { justify-self: start; }
+.erreur { color: #a51d12; font-weight: 600; }
+.succes { font-weight: 600; }
+.formulaire p:empty { display: none; }
+
+/* ===== Écrans moyens : le menu se replie ===== */
+@media (max-width: 1080px) {
+    .entete { grid-template-columns: 1fr auto auto; }
+    .menu_bouton { display: flex; }
+    .onglet {
+        position: absolute;
+        inset: 100% 0 auto;
+        display: none;
+        max-height: calc(100dvh - var(--entete));
+        overflow-y: auto;
+        padding: 8px var(--gouttiere) 20px;
+        background: var(--nuit);
+        box-shadow: 0 20px 30px rgba(0, 0, 0, .5);
+    }
+    .onglet.ouvert { display: grid; justify-content: stretch; gap: 16px; }
+    .pieces_liens { display: grid; }
+    .pieces_liens a { min-height: 50px; padding: 0; border-bottom: 1px solid #40352d; font-size: 1.05rem; }
+    .compte_boutons .bouton { flex: 1; min-height: 48px; }
+    .tronque { max-width: 100%; }
+}
+@media (max-width: 380px) {
+    .logo img { width: 104px; }
+    .entete .addition_bouton { padding-inline: 12px; }
+}
+/* Téléphone à l'horizontale : en-tête plus bas pour garder de la place */
+@media (max-height: 480px) { :root { --entete: 54px; } }
+/* Très grands écrans */
+@media (min-width: 1800px) { html { font-size: 18px; } }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
