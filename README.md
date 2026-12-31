@@ -47,12 +47,26 @@ Les données sont dans `backend/data/gofood.db`. Ce dossier n'est pas envoyé su
 
 Tests de l'API : `npm test --prefix backend`
 
-## Site en ligne sans backend (Vercel)
+## Site en ligne (Vercel)
 
-Vercel ne publie que le site. Sans backend, la carte vient de `frontend/src/carte.json`, le panier envoie la commande complète par WhatsApp, et les comptes sont masqués.
+Vercel publie le site et le backend ensemble : `api/index.mjs` y fait tourner l'API. En ligne, les données sont dans une base PostgreSQL, sur la machine dans un fichier SQLite.
+
+1. Sur Vercel, projet `gofood`, onglet Storage : créer une base Neon et la connecter au projet. Vercel ajoute alors `DATABASE_URL`.
+2. Republier le site (Deployments, puis Redeploy) : les tables se créent toutes seules.
+
+Tant que la base n'existe pas, le site reste utilisable : le panier envoie la commande par WhatsApp et les comptes sont masqués.
+
+Lire les commandes et messages reçus en ligne, depuis la racine du projet :
+
+```
+npx vercel env pull backend/.env.enligne
+npm run voir:enligne --prefix backend
+```
+
+`backend/.env.enligne` contient l'accès à la base : ne le partagez pas (il est ignoré par Git).
 
 ## Modifier la carte, les coordonnées et les photos
 
-Les plats et leurs prix sont dans `frontend/src/carte.json`. Un plat déjà enregistré dans la base locale n'est pas mis à jour : modifiez-le aussi dans `backend/data/gofood.db`.
+Les plats et leurs prix sont dans `frontend/src/carte.json`, sur la machine comme en ligne. Relancez le backend après une modification.
 
 Le reste est dans `frontend/src/infos.js` : téléphone, WhatsApp, e-mail, liens Instagram, Facebook et TikTok, et plats de l'assiette animée.

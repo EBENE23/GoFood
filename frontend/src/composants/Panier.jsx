@@ -5,14 +5,15 @@ import Fenetre from './Fenetre.jsx';
 import { Marque } from './Icones.jsx';
 import Quantite from './Quantite.jsx';
 
-// Sans backend, la commande part dans un message WhatsApp
-function rediger({ nom, adresse, note }, mode, lignes, total) {
+// La commande en message WhatsApp ; « numero » si elle est déjà enregistrée par le backend
+function rediger({ nom, telephone, adresse, note }, mode, lignes, total, numero) {
     return [
-        'Bonjour GoFood, je souhaite commander :',
+        numero ? `Bonjour GoFood, voici ma commande n° ${numero} :` : 'Bonjour GoFood, je souhaite commander :',
         ...lignes.map(l => `- ${l.quantite} x ${l.nom} : ${enFcfa(l.prix * l.quantite)}`),
         `Total : ${enFcfa(total)}`,
         '',
         `Nom : ${nom}`,
+        ...(telephone ? [`Téléphone : ${telephone}`] : []),
         mode === 'livraison' ? `Livraison à : ${adresse}` : 'À emporter',
         ...(note ? [`Note : ${note}`] : []),
     ].join('\n');
@@ -39,7 +40,7 @@ export default function Panier({ serveur, lignes, changer, vider, utilisateur, f
         setErreur('');
         try {
             const reponse = await api.commander({ ...champs, lignes: lignes.map(l => ({ id: l.id, quantite: l.quantite })) });
-            setRecu({ ...reponse, mode });
+            setRecu({ ...reponse, mode, lien: whatsapp(rediger(champs, mode, lignes, reponse.total, reponse.numero)) });
             vider();
         } catch (e) {
             setErreur(e.message);
@@ -51,9 +52,11 @@ export default function Panier({ serveur, lignes, changer, vider, utilisateur, f
     if (recu) {
         return (
             <Fenetre titre="Commande reçue" classe="panier" fermer={fermer}>
-                <p role="status">Merci ! Votre commande n° <strong>{recu.numero}</strong> est arrivée en cuisine. Total : <strong>{enFcfa(recu.total)}</strong>.</p>
+                <p role="status">Merci ! Votre commande n° <strong>{recu.numero}</strong> est enregistrée. Total : <strong>{enFcfa(recu.total)}</strong>.</p>
                 <p>{recu.mode === 'livraison' ? 'Gardez votre téléphone à portée de main pour la livraison.' : "Passez la récupérer au Petit marché d'Odza."}</p>
-                <button type="button" className="bouton bouton_rouge" onClick={fermer}>Retour au site</button>
+                <p>Pour être servi plus vite, prévenez aussi le restaurant :</p>
+                <a className="bouton bouton_whatsapp" href={recu.lien} target="_blank" rel="noopener"><Marque nom="whatsapp" />Envoyer sur WhatsApp</a>
+                <button type="button" className="bouton bouton_contour" onClick={fermer}>Retour au site</button>
             </Fenetre>
         );
     }

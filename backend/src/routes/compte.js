@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
-import { base } from '../base.js';
+import { lire } from '../base.js';
 import { fermerSession, ouvrirSession } from '../session.js';
 import { email, ErreurSaisie, texte } from '../validation.js';
 
@@ -19,21 +19,18 @@ compte.post('/inscription', async (req, res) => {
     const nom = texte(req.body?.nom, 'Nom', { max: 100 });
     const adresse = email(req.body?.email);
     const empreinte = await bcrypt.hash(motDePasse(req.body?.motDePasse), 10);
-    const { changes, lastInsertRowid } = base
-        .prepare('INSERT INTO utilisateurs (nom, email, mot_de_passe) VALUES (?, ?, ?) ON CONFLICT (email) DO NOTHING')
-        .run(nom, adresse, empreinte);
-    if (!changes) throw new ErreurSaisie('Un compte existe déjà avec cet e-mail.', 409);
-    const id = Number(lastInsertRowid);
-    ouvrirSession(res, id);
-    res.status(201).json({ id, nom, email: adresse });
+    const [cree] = await lire('INSERT INTO utilisateurs (nom, email, mot_de_passe) VALUES (?, ?, ?) ON CONFLICT (email) DO NOTHING RETURNING id', nom, adresse, empreinte);
+    if (!cree) throw new ErreurSaisie('Un compte existe déjà avec cet e-mail.', 409);
+    await ouvrirSession(res, cree.id);
+    res.status(201).json({ id: cree.id, nom, email: adresse });
 });
 
 compte.post('/connexion', async (req, res) => {
     const adresse = email(req.body?.email);
     const saisi = typeof req.body?.motDePasse === 'string' ? req.body.motDePasse : '';
-    const trouve = base.prepare('SELECT * FROM utilisateurs WHERE email = ?').get(adresse);
+    const [trouve] = await lire('SELECT * FROM utilisateurs WHERE email = ?', adresse);
     if (!trouve || !(await bcrypt.compare(saisi, trouve.mot_de_passe))) throw new ErreurSaisie('E-mail ou mot de passe incorrect.', 401);
-    ouvrirSession(res, trouve.id);
+    await ouvrirSession(res, trouve.id);
     res.json({ id: trouve.id, nom: trouve.nom, email: trouve.email });
 });
 

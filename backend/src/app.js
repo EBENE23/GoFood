@@ -3,7 +3,7 @@ import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { DOSSIER_SITE } from './config.js';
+import { DOSSIER_SITE, VERCEL } from './config.js';
 import { commandes } from './routes/commandes.js';
 import { compte } from './routes/compte.js';
 import { messages } from './routes/messages.js';
@@ -22,6 +22,7 @@ const limite = nombre => rateLimit({
 });
 
 export const app = express();
+if (VERCEL) app.set('trust proxy', 1); // la vraie adresse du visiteur, pour limiter les envois
 
 app.use(helmet({
     contentSecurityPolicy: {

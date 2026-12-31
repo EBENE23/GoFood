@@ -6,11 +6,13 @@ import { after, before, test } from 'node:test';
 
 // Base temporaire : les tests ne touchent jamais aux vraies données
 process.env.GOFOOD_DATA = mkdtempSync(join(tmpdir(), 'gofood-test-'));
-const { app } = await import('../src/app.js');
+// Vercel appelle le backend par api/index.mjs
+const { app } = process.env.DATABASE_URL ? { app: (await import('../../api/index.mjs')).default } : await import('../src/app.js');
+const { createServer } = await import('node:http');
 
 let serveur, url;
 before(() => new Promise(pret => {
-    serveur = app.listen(0, '127.0.0.1', () => { url = `http://127.0.0.1:${serveur.address().port}/api`; pret(); });
+    serveur = createServer(app).listen(0, '127.0.0.1', () => { url = `http://127.0.0.1:${serveur.address().port}/api`; pret(); });
 }));
 after(() => serveur.close());
 
