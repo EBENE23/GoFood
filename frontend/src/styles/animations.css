@@ -64,6 +64,11 @@
 .bouton { transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, translate .2s var(--courbe), scale .15s; }
 .bouton:active { scale: .97; }
 .fleche { transition: translate .25s var(--courbe); }
+/* Le fond glisse d'un onglet à l'autre */
+.liens_fond { transition: transform .5s var(--courbe), width .5s var(--courbe), height .5s var(--courbe); }
+.panier_flottant { animation: surgit .5s var(--courbe) backwards; transition: scale .25s var(--courbe), box-shadow .25s, background-color .2s; }
+.panier_flottant.saisi { scale: 1.12; box-shadow: 0 20px 40px rgba(0, 0, 0, .6); }
+@keyframes surgit { from { opacity: 0; scale: .4; } }
 .liens a, .coordonnees a { transition: color .2s, background-color .3s; }
 .rond_whatsapp, .reseaux a { transition: scale .25s var(--courbe), background-color .2s, color .2s; }
 /* Les photos du menu se posent quand leur carte arrive */
@@ -86,7 +91,7 @@
 .fenetre::backdrop { animation: fondu .3s; }
 @keyframes pastille { 40% { scale: 1.35; } }
 @keyframes glisse { from { translate: 100% 0; } }
-@media (max-width: 1240px) {
+@media (max-width: 1100px) {
     .onglet.ouvert { animation: menu .25s var(--courbe); }
     @keyframes menu { from { opacity: 0; translate: 0 -10px; } }
 }

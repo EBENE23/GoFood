@@ -9,6 +9,7 @@ import EnTete from './composants/EnTete.jsx';
 import Fonctionnalites from './composants/Fonctionnalites.jsx';
 import Livraison from './composants/Livraison.jsx';
 import Panier from './composants/Panier.jsx';
+import PanierFlottant from './composants/PanierFlottant.jsx';
 import PiedDePage from './composants/PiedDePage.jsx';
 import Vitrine from './composants/Vitrine.jsx';
 import { useCarte } from './hooks/useCarte.js';
@@ -37,7 +38,7 @@ export default function App() {
 
     return (
         <>
-            <EnTete serveur={serveur} nombre={nombre} utilisateur={utilisateur} ouvrir={setPanneau} />
+            <EnTete serveur={serveur} utilisateur={utilisateur} ouvrir={setPanneau} />
             <main>
                 <Accueil />
                 <Vitrine plats={plats} serveur={serveur} quantites={quantites} changer={changer} />
@@ -48,6 +49,7 @@ export default function App() {
                 <Contact serveur={serveur} utilisateur={utilisateur} />
             </main>
             <PiedDePage />
+            {serveur && <PanierFlottant nombre={nombre} ouvrir={() => setPanneau('panier')} />}
             {panneau === 'panier' && <Panier lignes={lignes} changer={changer} vider={vider} utilisateur={utilisateur} fermer={fermer} />}
             {(panneau === 'connexion' || panneau === 'inscription') && <Compte depart={panneau} utilisateur={utilisateur} setUtilisateur={setUtilisateur} fermer={fermer} />}
         </>

@@ -74,6 +74,7 @@ a { color: inherit; }
     z-index: 10;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
     min-height: 62px;
     padding: 8px 18px;
@@ -86,7 +87,7 @@ a { color: inherit; }
 .icone { flex: none; width: 1.25em; height: 1.25em; }
 .trait { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-.coordonnees { display: flex; align-items: center; gap: 16px; margin-inline: 8px auto; font-size: .93rem; }
+.coordonnees { display: flex; align-items: center; gap: 16px; font-size: .93rem; }
 .coordonnees a { display: flex; align-items: center; gap: 7px; min-height: 44px; text-decoration: none; white-space: nowrap; }
 .coordonnees a:hover { color: var(--jaune); }
 .coordonnees a > .icone { color: var(--jaune); }
@@ -96,14 +97,24 @@ a { color: inherit; }
 .logo { flex: none; }
 .logo img { width: 122px; filter: drop-shadow(0 0 .4px var(--orange-logo)) drop-shadow(0 0 .4px var(--orange-logo)) drop-shadow(0 0 6px rgba(255, 168, 18, .35)); }
 .entete .bouton { padding-inline: 14px; gap: 7px; white-space: nowrap; }
-.onglet { display: flex; align-items: center; gap: 12px; }
-.liens { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--bordure); border-radius: 999px; background: rgba(17, 16, 14, .6); }
+/* Ordre de la barre : logo, onglets, coordonnées, compte */
+.onglet { display: contents; }
+.logo { order: 0; }
+.liens { order: 1; }
+.coordonnees { order: 2; }
+.compte_boutons { order: 3; }
+.menu_bouton { order: 4; }
+.liens { position: relative; display: flex; gap: 2px; padding: 4px; border: 1px solid var(--bordure); border-radius: 999px; background: rgba(17, 16, 14, .6); }
 .liens a { position: relative; display: flex; align-items: center; min-height: 38px; padding: 0 12px; border-radius: 999px; font-size: .93rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .liens a:hover { color: var(--jaune); }
-.liens a[aria-current] { background: rgba(255, 198, 41, .15); color: var(--jaune); }
+.liens a[aria-current] { color: var(--noir); }
+.liens_fond { position: absolute; top: 0; left: 0; border-radius: 999px; background: var(--jaune); }
 .compte_boutons { display: flex; gap: 8px; }
 .tronque { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pastille { min-width: 24px; padding: 0 6px; border-radius: 12px; background: var(--noir); color: var(--jaune); font-size: .85rem; line-height: 24px; }
+.panier_flottant { position: fixed; z-index: 11; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--jaune); color: var(--noir); font: 700 1.35rem/1 'Poppins', sans-serif; box-shadow: 0 10px 26px rgba(0, 0, 0, .55), 0 0 0 4px rgba(17, 16, 14, .55); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.panier_flottant:hover { background: #ffd457; }
+.panier_flottant.saisi { cursor: grabbing; }
+.pastille { position: absolute; top: -3px; right: -3px; min-width: 24px; padding: 0 6px; border: 2px solid var(--noir); border-radius: 14px; background: var(--rouge-feu); color: #fff; font-size: 13px; line-height: 21px; text-align: center; }
 .menu_bouton { display: none; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 0; border: 1px solid var(--bordure); border-radius: 12px; background: var(--noir); cursor: pointer; }
 /* Les réseaux sociaux du pied de page */
 .reseaux { display: flex; gap: 10px; }
@@ -157,17 +168,16 @@ footer a:hover { color: var(--jaune); }
 .footer_bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--bordure); color: rgba(255, 250, 240, .62); font-size: .85rem; }
 
 /* Ordinateurs portables : barre resserrée pour garder une seule ligne */
-@media (min-width: 1241px) and (max-width: 1360px) {
+@media (min-width: 1101px) and (max-width: 1360px) {
     .entete { gap: 8px; padding-inline: 14px; }
     .entete .bouton { gap: 6px; padding-inline: 11px; font-size: .86rem; }
     .logo img { width: 108px; }
-    .coordonnees { gap: 12px; margin-left: 4px; font-size: .86rem; }
-    .onglet { gap: 8px; }
+    .coordonnees { gap: 12px; font-size: .86rem; }
     .liens a { padding-inline: 9px; font-size: .88rem; }
 }
 
 /* ===== Le menu se replie ===== */
-@media (max-width: 1240px) {
+@media (max-width: 1100px) {
     .menu_bouton { display: flex; }
     .onglet {
         position: absolute;
@@ -184,6 +194,8 @@ footer a:hover { color: var(--jaune); }
     }
     .onglet.ouvert { display: grid; }
     .liens { display: grid; gap: 4px; padding: 0; border: 0; background: none; }
+    .coordonnees { margin-inline: 8px auto; }
+    .liens_fond { border-radius: 12px; }
     .liens a { min-height: 50px; padding: 0 16px; border-radius: 12px; font-size: 1rem; }
     .compte_boutons .bouton { flex: 1; min-height: 48px; }
     .tronque { max-width: 100%; }
@@ -192,6 +204,7 @@ footer a:hover { color: var(--jaune); }
 @media (min-width: 761px) {
     html { font-size: 14px; scroll-padding-top: 88px; }
     body { font-size: 14px; }
+    .footer_bas { padding-right: 44px; } /* place du panier dans l'angle */
 }
 /* Téléphone : les coordonnées passent sur leur propre ligne, qui défile avec la page */
 @media (max-width: 760px) {
@@ -208,10 +221,8 @@ footer a:hover { color: var(--jaune); }
     .footer_principal { flex-direction: column; align-items: flex-start; }
     .footer_bas .reseaux { order: -1; flex-basis: 100%; }
 }
-@media (max-width: 420px) { .panier_mot { display: none; } }
 @media (max-width: 360px) {
     .logo img { width: 120px; }
-    .panier_bouton { padding-inline: 12px; }
     .coordonnees { padding-inline: 8px; font-size: .72rem; gap: 4px; }
     .coordonnees a { gap: 4px; }
     .rond_whatsapp { width: 22px; height: 22px; }
