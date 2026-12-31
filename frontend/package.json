@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:complet": "vite --mode backend",
     "build": "vite build",
+    "build:complet": "vite build --mode backend",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -2,12 +2,17 @@ import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import carte from '../carte.json';
 
-// La carte vient du backend. S'il ne répond pas, on affiche celle livrée avec le site.
+// Le site fonctionne seul : plats de carte.json, commandes par WhatsApp, pas de comptes.
+// « npm run dev:complet » (mode « backend » de Vite) réactive le backend et les comptes ;
+// s'il ne répond pas, on garde la carte livrée avec le site.
+const BACKEND = import.meta.env.MODE === 'backend';
+
 // serveur : null (on ne sait pas encore), true ou false
 export function useCarte() {
-    const [etat, setEtat] = useState({ plats: null, serveur: null });
+    const [etat, setEtat] = useState(BACKEND ? { plats: null, serveur: null } : { plats: carte, serveur: false });
 
     useEffect(() => {
+        if (!BACKEND) return;
         let minuteur;
         let arrete = false;
         const charger = essais => api.plats().then(

@@ -6,8 +6,8 @@ import { after, before, test } from 'node:test';
 
 // Base temporaire : les tests ne touchent jamais aux vraies données
 process.env.GOFOOD_DATA = mkdtempSync(join(tmpdir(), 'gofood-test-'));
-// Vercel appelle le backend par api/index.mjs
-const { app } = process.env.DATABASE_URL ? { app: (await import('../../api/index.mjs')).default } : await import('../src/app.js');
+// Sur PostgreSQL, on passe par l'entrée prévue pour Vercel
+const { app } = process.env.DATABASE_URL ? { app: (await import('../src/vercel.js')).default } : await import('../src/app.js');
 const { createServer } = await import('node:http');
 
 let serveur, url;

@@ -1,38 +1,38 @@
 # GoFood
 
-Site vitrine du restaurant GoFood (Yaoundé), avec commande en ligne.
+Site vitrine du restaurant GoFood (Yaoundé), avec commande par WhatsApp.
 
-- `frontend/` : le site, en React (Vite)
-- `backend/` : l'API, en Express, avec une base SQLite
+- `frontend/` : le site, en React (Vite). C'est lui qui tourne sur la machine et sur Vercel.
+- `backend/` : en réserve, non utilisé pour le moment (comptes, commandes enregistrées)
 
 Il faut Node.js 22.13 ou plus récent.
 
-## Lancer le projet
+## Lancer le site
 
 ```
 npm run installer
 npm run dev
 ```
 
-Le site s'ouvre sur http://localhost:5180 et l'API tourne sur http://localhost:4000.
+Le site s'ouvre sur http://localhost:5180. Vercel publie la même version à chaque envoi sur la branche `main`.
 
-## Mettre en production
+## Modifier la carte, les coordonnées et les photos
 
-```
-npm run build
-npm start
-```
+Les plats et leurs prix sont dans `frontend/src/carte.json`.
 
-Express sert alors le site compilé et l'API ensemble, sur http://localhost:4000.
-Copiez `backend/.env.example` en `backend/.env` pour changer le port ou activer le mode production (HTTPS).
+Le reste est dans `frontend/src/infos.js` : téléphone, WhatsApp, e-mail, liens Instagram, Facebook et TikTok, et plats de l'assiette animée.
 
-## Commandes et messages reçus
+# Backend (en réserve)
 
 ```
-npm run voir --prefix backend
+npm run dev:complet
 ```
 
-Les données sont dans `backend/data/gofood.db`. Ce dossier n'est pas envoyé sur GitHub.
+Le site retrouve alors les comptes et les commandes enregistrées, avec l'API sur http://localhost:4000 et une base SQLite dans `backend/data` (jamais envoyée sur GitHub). Pour tout servir avec Express : `npm run build:complet` puis `npm start`.
+
+Lire les commandes et messages reçus : `npm run voir --prefix backend`
+
+Pour le mettre en ligne un jour, le backend accepte aussi PostgreSQL (`DATABASE_URL`) et `backend/src/vercel.js` est son entrée pour Vercel.
 
 ## API
 
@@ -46,27 +46,3 @@ Les données sont dans `backend/data/gofood.db`. Ce dossier n'est pas envoyé su
 | POST | `/api/compte/inscription`, `/connexion`, `/deconnexion` | Gestion du compte |
 
 Tests de l'API : `npm test --prefix backend`
-
-## Site en ligne (Vercel)
-
-Vercel publie le site et le backend ensemble : `api/index.mjs` y fait tourner l'API. En ligne, les données sont dans une base PostgreSQL, sur la machine dans un fichier SQLite.
-
-1. Sur Vercel, projet `gofood`, onglet Storage : créer une base Neon et la connecter au projet. Vercel ajoute alors `DATABASE_URL`.
-2. Republier le site (Deployments, puis Redeploy) : les tables se créent toutes seules.
-
-Tant que la base n'existe pas, le site reste utilisable : le panier envoie la commande par WhatsApp et les comptes sont masqués.
-
-Lire les commandes et messages reçus en ligne, depuis la racine du projet :
-
-```
-npx vercel env pull backend/.env.enligne
-npm run voir:enligne --prefix backend
-```
-
-`backend/.env.enligne` contient l'accès à la base : ne le partagez pas (il est ignoré par Git).
-
-## Modifier la carte, les coordonnées et les photos
-
-Les plats et leurs prix sont dans `frontend/src/carte.json`, sur la machine comme en ligne. Relancez le backend après une modification.
-
-Le reste est dans `frontend/src/infos.js` : téléphone, WhatsApp, e-mail, liens Instagram, Facebook et TikTok, et plats de l'assiette animée.
