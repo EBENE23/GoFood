@@ -22,7 +22,7 @@ function Plat({ plat, rang, quantite, changer }) {
 export default function Carte({ plats, quantites, changer, nombre, ouvrirPanier }) {
     return (
         <section className="section" id="menu">
-            <Titre surtitre="FAIT AVEC PASSION" texte="Des recettes généreuses, préparées avec des ingrédients frais.">Nos plats <span>à savourer</span></Titre>
+            <Titre surtitre="FAIT AVEC PASSION" texte="Choisissez vos plats et leur nombre, puis validez votre commande dans le panier.">Nos plats <span>à savourer</span></Titre>
             <ul className="plats_grille" aria-busy={!plats}>
                 {plats
                     ? plats.map((plat, i) => <Plat key={plat.id} plat={plat} rang={i % 3} quantite={quantites[plat.id]} changer={changer} />)
