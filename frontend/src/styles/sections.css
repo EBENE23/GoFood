@@ -87,7 +87,6 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px; }
 .quantite button:hover { background: rgba(17, 16, 14, .12); }
 .quantite button:focus-visible { outline-color: var(--noir); outline-offset: -4px; }
 .voir_panier { display: flex; margin: 28px auto 0; }
-.carte_erreur { padding: 28px; border: 1px solid var(--bordure); border-radius: 18px; background: var(--noir); }
 
 /* ===== À propos ===== */
 .apropos_section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(32px, 5vw, 64px); }

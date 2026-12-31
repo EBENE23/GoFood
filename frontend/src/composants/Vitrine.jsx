@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { enFcfa } from '../api.js';
 import { VEDETTES } from '../infos.js';
+import Commander from './Commander.jsx';
 import { Icone } from './Icones.jsx';
-import Quantite from './Quantite.jsx';
 import Revele from './Revele.jsx';
 import Vapeur from './Vapeur.jsx';
 
@@ -10,7 +10,7 @@ const DUREE = 5500;
 
 // Une grande assiette où les plats se succèdent. Le défilement s'arrête au survol, au clavier,
 // hors de l'écran, avec le bouton pause ou si l'appareil demande moins d'animations.
-export default function Vitrine({ plats, quantites, changer }) {
+export default function Vitrine({ plats, serveur, quantites, changer }) {
     const ref = useRef(null);
     const [rang, setRang] = useState(0);
     const [lecture, setLecture] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -53,8 +53,7 @@ export default function Vitrine({ plats, quantites, changer }) {
                 </div>
                 <div className="vitrine_action">
                     {!plat ? <a href="#menu" className="bouton bouton_rouge bouton_grand">Voir le menu</a>
-                        : quantites[plat.id] ? <Quantite nom={plat.nom} quantite={quantites[plat.id]} changer={ecart => changer(plat.id, ecart)} />
-                        : <button type="button" className="bouton bouton_rouge bouton_grand" aria-label={`Ajouter ${plat.nom} au panier`} onClick={() => changer(plat.id, 1)}>Ajouter au panier</button>}
+                        : <Commander plat={plat} serveur={serveur} quantite={quantites[plat.id]} changer={changer} taille="bouton_grand" />}
                 </div>
                 <ul className="vitrine_choix">
                     {VEDETTES.map((v, i) => (

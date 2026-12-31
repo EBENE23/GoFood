@@ -11,6 +11,7 @@ export const PORT = Number(process.env.PORT) || 4000;
 export const PRODUCTION = process.env.NODE_ENV === 'production';
 export const DOSSIER_DONNEES = process.env.GOFOOD_DATA || join(racine, 'data');
 export const DOSSIER_SITE = join(racine, '..', 'frontend', 'dist');
+export const FICHIER_CARTE = join(racine, '..', 'frontend', 'src', 'carte.json');
 
 mkdirSync(DOSSIER_DONNEES, { recursive: true });
 

@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { DOSSIER_DONNEES } from './config.js';
+import { DOSSIER_DONNEES, FICHIER_CARTE } from './config.js';
 
 export const base = new DatabaseSync(join(DOSSIER_DONNEES, 'gofood.db'));
 
@@ -52,14 +53,7 @@ base.exec(`
     );
 `);
 
-// La carte de départ. Un plat déjà présent dans la base n'est pas écrasé.
-const carte = [
-    ['eru', 'Eru', 4500, 'Eru mijoté, water fufu et saveurs du terroir.', '/images/eru.avif', "Plat traditionnel d'eru", 'Le favori'],
-    ['ndole', 'Ndolé', 4000, 'Le classique camerounais, riche et délicatement parfumé.', '/images/ndole.webp', 'Plat de ndolé accompagné', 'Classique'],
-    ['poulet-dg', 'Poulet DG', 5000, 'Poulet tendre, plantain mûr et légumes sautés.', '/images/poulet-dg.jpg', 'Assiette de poulet DG', null],
-    ['poisson-braise', 'Poisson braisé', 4500, 'Poisson grillé au feu, relevé de sa marinade maison.', '/images/poisson-braise.jpg', 'Poisson braisé accompagné', 'Au feu de bois'],
-    ['koki', 'Koki', 2000, 'Un gâteau de haricots fondant, cuit à la vapeur.', '/images/koki.jpg', 'Koki traditionnel', null],
-    ['okok', 'Okok', 2500, "Feuilles d'okok cuisinées dans une sauce onctueuse.", '/images/okok.jpg', "Plat d'okok", null],
-];
+// La carte de départ, partagée avec le site. Un plat déjà présent dans la base n'est pas écrasé.
+const carte = JSON.parse(readFileSync(FICHIER_CARTE, 'utf8'));
 const ajouter = base.prepare('INSERT OR IGNORE INTO plats (id, nom, prix, description, image, alt, etiquette, ordre) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-carte.forEach((plat, i) => ajouter.run(...plat, i));
+carte.forEach((p, i) => ajouter.run(p.id, p.nom, p.prix, p.description, p.image, p.alt, p.etiquette, i));

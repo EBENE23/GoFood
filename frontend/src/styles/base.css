@@ -61,6 +61,9 @@ a { color: inherit; }
 .bouton_rouge:hover { background: var(--rouge-fonce); box-shadow: 0 10px 24px rgba(217, 48, 34, .35); }
 .bouton_jaune { background: var(--jaune); color: var(--noir); }
 .bouton_jaune:hover { background: #ffd457; box-shadow: 0 10px 24px rgba(255, 198, 41, .3); }
+.bouton_whatsapp { background: var(--whatsapp); color: var(--noir); }
+.bouton_whatsapp:hover { background: #4be285; }
+.invisible { visibility: hidden; }
 .bouton_contour { border-color: rgba(255, 250, 240, .35); background: rgba(17, 16, 14, .35); }
 .bouton_contour:hover { border-color: var(--jaune); color: var(--jaune); }
 

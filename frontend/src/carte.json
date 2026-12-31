@@ -1,0 +1,8 @@
+[
+    {"id": "eru", "nom": "Eru", "prix": 4500, "description": "Eru mijoté, water fufu et saveurs du terroir.", "image": "/images/eru.avif", "alt": "Plat traditionnel d'eru", "etiquette": "Le favori"},
+    {"id": "ndole", "nom": "Ndolé", "prix": 4000, "description": "Le classique camerounais, riche et délicatement parfumé.", "image": "/images/ndole.webp", "alt": "Plat de ndolé accompagné", "etiquette": "Classique"},
+    {"id": "poulet-dg", "nom": "Poulet DG", "prix": 5000, "description": "Poulet tendre, plantain mûr et légumes sautés.", "image": "/images/poulet-dg.jpg", "alt": "Assiette de poulet DG", "etiquette": null},
+    {"id": "poisson-braise", "nom": "Poisson braisé", "prix": 4500, "description": "Poisson grillé au feu, relevé de sa marinade maison.", "image": "/images/poisson-braise.jpg", "alt": "Poisson braisé accompagné", "etiquette": "Au feu de bois"},
+    {"id": "koki", "nom": "Koki", "prix": 2000, "description": "Un gâteau de haricots fondant, cuit à la vapeur.", "image": "/images/koki.jpg", "alt": "Koki traditionnel", "etiquette": null},
+    {"id": "okok", "nom": "Okok", "prix": 2500, "description": "Feuilles d'okok cuisinées dans une sauce onctueuse.", "image": "/images/okok.jpg", "alt": "Plat d'okok", "etiquette": null}
+]

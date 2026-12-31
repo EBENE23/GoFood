@@ -47,6 +47,12 @@ Les données sont dans `backend/data/gofood.db`. Ce dossier n'est pas envoyé su
 
 Tests de l'API : `npm test --prefix backend`
 
-## Modifier les coordonnées, les réseaux et les photos
+## Site en ligne sans backend (Vercel)
 
-Tout est dans `frontend/src/infos.js` : téléphone, WhatsApp, e-mail, liens Instagram, Facebook et TikTok, et plats de l'assiette animée.
+Vercel ne publie que le site. Sans backend, la carte vient de `frontend/src/carte.json`, les plats se commandent par WhatsApp, et le panier et les comptes sont masqués.
+
+## Modifier la carte, les coordonnées et les photos
+
+Les plats et leurs prix sont dans `frontend/src/carte.json`. Un plat déjà enregistré dans la base locale n'est pas mis à jour : modifiez-le aussi dans `backend/data/gofood.db`.
+
+Le reste est dans `frontend/src/infos.js` : téléphone, WhatsApp, e-mail, liens Instagram, Facebook et TikTok, et plats de l'assiette animée.

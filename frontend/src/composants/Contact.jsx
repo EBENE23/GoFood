@@ -1,17 +1,22 @@
 import { useState } from 'react';
 import { api } from '../api.js';
-import { EMAIL, TELEPHONE } from '../infos.js';
+import { EMAIL, TELEPHONE, whatsapp } from '../infos.js';
 import { Icone } from './Icones.jsx';
 import Localisation from './Localisation.jsx';
 import Revele from './Revele.jsx';
 import Titre from './Titre.jsx';
 
-function Formulaire({ utilisateur }) {
+function Formulaire({ serveur, utilisateur }) {
     const [etat, setEtat] = useState({}); // { envoi, erreur, ok }
 
     async function envoyer(e) {
         e.preventDefault();
         const formulaire = e.currentTarget;
+        if (serveur === false) {
+            const { nom, email, message } = Object.fromEntries(new FormData(formulaire));
+            window.open(whatsapp(`${message}\n\n${nom} (${email})`), '_blank', 'noopener');
+            return;
+        }
         setEtat({ envoi: true });
         try {
             await api.envoyerMessage(Object.fromEntries(new FormData(formulaire)));
@@ -30,13 +35,13 @@ function Formulaire({ utilisateur }) {
                 <label>Votre e-mail<input name="email" type="email" autoComplete="email" maxLength="254" required placeholder="vous@exemple.com" defaultValue={utilisateur?.email} /></label>
             </div>
             <label>Votre message<textarea name="message" rows="5" maxLength="2000" required placeholder="Une question, un événement à organiser, une allergie…" /></label>
-            <button type="submit" className="bouton bouton_rouge bouton_grand" disabled={etat.envoi}>{etat.envoi ? 'Envoi…' : 'Envoyer le message'}</button>
+            <button type="submit" className="bouton bouton_rouge bouton_grand" disabled={etat.envoi}>{etat.envoi ? 'Envoi…' : serveur === false ? 'Envoyer par WhatsApp' : 'Envoyer le message'}</button>
             <p role="status" className={etat.erreur ? 'erreur' : 'succes'}>{etat.erreur ?? (etat.ok && 'Merci ! Votre message est bien arrivé au restaurant.')}</p>
         </form>
     );
 }
 
-export default function Contact({ utilisateur }) {
+export default function Contact({ serveur, utilisateur }) {
     return (
         <section className="section" id="contact">
             <div className="contact_grille">
@@ -57,7 +62,7 @@ export default function Contact({ utilisateur }) {
                         </Revele>
                     </ul>
                 </div>
-                <Revele rang={1}><Formulaire utilisateur={utilisateur} /></Revele>
+                <Revele rang={1}><Formulaire serveur={serveur} utilisateur={utilisateur} /></Revele>
             </div>
             <Localisation />
         </section>

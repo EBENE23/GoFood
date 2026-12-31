@@ -5,7 +5,7 @@ import { Icone, Marque } from './Icones.jsx';
 
 const LIENS = [['accueil', 'Accueil'], ['menu', 'Menu'], ['a-propos', 'À propos'], ['contact', 'Contact']];
 
-export default function EnTete({ nombre, utilisateur, ouvrir }) {
+export default function EnTete({ serveur, nombre, utilisateur, ouvrir }) {
     const [deplie, setDeplie] = useState(false);
     const [actif, setActif] = useState('accueil');
     const barre = useDefilement();
@@ -48,18 +48,18 @@ export default function EnTete({ nombre, utilisateur, ouvrir }) {
                         <li key={id}><a href={`#${id}`} aria-current={actif === id ? 'location' : undefined} onClick={() => setDeplie(false)}>{nom}</a></li>
                     ))}
                 </ul>
-                <div className="compte_boutons">
+                {serveur !== false && <div className={`compte_boutons ${serveur ? '' : 'invisible'}`}>
                     {utilisateur
                         ? <button type="button" className="bouton bouton_contour" onClick={() => aller('connexion')}><Icone nom="personne" /><span className="tronque">{utilisateur.nom}</span></button>
                         : <>
                             <button type="button" className="bouton bouton_contour" onClick={() => aller('connexion')}><Icone nom="personne" />Connexion</button>
                             <button type="button" className="bouton bouton_rouge" onClick={() => aller('inscription')}>S'inscrire</button>
                         </>}
-                </div>
+                </div>}
             </nav>
-            <button type="button" className="bouton bouton_jaune panier_bouton" aria-label={`Panier, ${nombre} article${nombre > 1 ? 's' : ''}`} onClick={() => aller('panier')}>
+            {serveur !== false && <button type="button" className={`bouton bouton_jaune panier_bouton ${serveur ? '' : 'invisible'}`} aria-label={`Panier, ${nombre} article${nombre > 1 ? 's' : ''}`} onClick={() => aller('panier')}>
                 <Icone nom="panier" /><span className="panier_mot">Panier</span> <span className="pastille" key={nombre}>{nombre}</span>
-            </button>
+            </button>}
             <button type="button" className="menu_bouton" aria-label={deplie ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={deplie} aria-controls="navigation" onClick={() => setDeplie(!deplie)}>
                 <span /><span /><span />
             </button>

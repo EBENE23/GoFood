@@ -3,7 +3,7 @@ import Titre from './Titre.jsx';
 
 const CARTES = [
     ['Un menu à portée de main', 'Parcourez nos spécialités, découvrez les ingrédients et choisissez votre plat préféré.'],
-    ['Commande en quelques clics', 'Ajoutez vos plats au panier et validez votre commande, sans vous déplacer.'],
+    ['Commande en quelques clics', 'Choisissez vos plats et envoyez votre commande, sans vous déplacer.'],
     ["La chaleur jusqu'à chez vous", 'Profitez de plats cuisinés avec soin et livrés pour être dégustés bien chauds.'],
 ];
 

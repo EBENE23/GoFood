@@ -12,7 +12,11 @@ async function appeler(chemin, corps) {
     }
     if (reponse.status === 204) return null;
     const donnees = await reponse.json().catch(() => undefined);
-    if (!reponse.ok || donnees === undefined) throw new Error(donnees?.erreur ?? 'Le restaurant ne répond pas pour le moment. Réessayez dans un instant.');
+    if (!reponse.ok || donnees === undefined) {
+        const erreur = new Error(donnees?.erreur ?? 'Le restaurant ne répond pas pour le moment. Réessayez dans un instant.');
+        erreur.statut = reponse.status;
+        throw erreur;
+    }
     return donnees;
 }
 
