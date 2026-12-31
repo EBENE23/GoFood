@@ -10,7 +10,7 @@ const DUREE = 5500;
 
 // Une grande assiette où les plats se succèdent. Le défilement s'arrête au survol, au clavier,
 // hors de l'écran, avec le bouton pause ou si l'appareil demande moins d'animations.
-export default function Vitrine({ plats, serveur, quantites, changer }) {
+export default function Vitrine({ plats, quantites, changer }) {
     const ref = useRef(null);
     const [rang, setRang] = useState(0);
     const [lecture, setLecture] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -53,7 +53,7 @@ export default function Vitrine({ plats, serveur, quantites, changer }) {
                 </div>
                 <div className="vitrine_action">
                     {!plat ? <a href="#menu" className="bouton bouton_rouge bouton_grand">Voir le menu</a>
-                        : <Commander plat={plat} serveur={serveur} quantite={quantites[plat.id]} changer={changer} taille="bouton_grand" />}
+                        : <Commander plat={plat} quantite={quantites[plat.id]} changer={changer} taille="bouton_grand" />}
                 </div>
                 <ul className="vitrine_choix">
                     {VEDETTES.map((v, i) => (

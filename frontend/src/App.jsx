@@ -41,16 +41,16 @@ export default function App() {
             <EnTete serveur={serveur} utilisateur={utilisateur} ouvrir={setPanneau} />
             <main>
                 <Accueil />
-                <Vitrine plats={plats} serveur={serveur} quantites={quantites} changer={changer} />
+                <Vitrine plats={plats} quantites={quantites} changer={changer} />
                 <Fonctionnalites />
-                <Carte plats={plats} serveur={serveur} quantites={quantites} changer={changer} nombre={nombre} ouvrirPanier={() => setPanneau('panier')} />
+                <Carte plats={plats} quantites={quantites} changer={changer} nombre={nombre} ouvrirPanier={() => setPanneau('panier')} />
                 <APropos />
                 <Livraison />
                 <Contact serveur={serveur} utilisateur={utilisateur} />
             </main>
             <PiedDePage />
-            {serveur && <PanierFlottant nombre={nombre} ouvrir={() => setPanneau('panier')} />}
-            {panneau === 'panier' && <Panier lignes={lignes} changer={changer} vider={vider} utilisateur={utilisateur} fermer={fermer} />}
+            {plats && <PanierFlottant nombre={nombre} ouvrir={() => setPanneau('panier')} />}
+            {panneau === 'panier' && <Panier serveur={serveur} lignes={lignes} changer={changer} vider={vider} utilisateur={utilisateur} fermer={fermer} />}
             {(panneau === 'connexion' || panneau === 'inscription') && <Compte depart={panneau} utilisateur={utilisateur} setUtilisateur={setUtilisateur} fermer={fermer} />}
         </>
     );

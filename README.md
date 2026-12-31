@@ -49,7 +49,7 @@ Tests de l'API : `npm test --prefix backend`
 
 ## Site en ligne sans backend (Vercel)
 
-Vercel ne publie que le site. Sans backend, la carte vient de `frontend/src/carte.json`, les plats se commandent par WhatsApp, et le panier et les comptes sont masqués.
+Vercel ne publie que le site. Sans backend, la carte vient de `frontend/src/carte.json`, le panier envoie la commande complète par WhatsApp, et les comptes sont masqués.
 
 ## Modifier la carte, les coordonnées et les photos
 
