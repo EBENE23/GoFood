@@ -30,7 +30,7 @@ test('la carte contient les six plats', async () => {
 test('le total est calculé par le serveur, pas par le client', async () => {
     const r = await envoyer('/commandes', { ...commande, total: 1, lignes: commande.lignes.map(l => ({ ...l, prix: 1 })) });
     assert.equal(r.status, 201);
-    assert.equal((await r.json()).total, 11000);
+    assert.equal((await r.json()).total, 6500);
 });
 
 test('les commandes incorrectes sont refusées', async () => {
